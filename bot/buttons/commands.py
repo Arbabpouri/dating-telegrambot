@@ -1,0 +1,22 @@
+class Commands:
+    START = "/start"
+    ADMIN = "/admin"
+    HELP = "/help"
+    HELP_CHAT = "/help_chat"
+    HELP_SEKE = "/help_seke"
+    HELP_GPS = "/help_gps"
+    HELP_PROFILE = "/help_profile"
+    HELP_SEND_CHAT = "/help_sendchat"
+    HELP_DIRECT = "/help_direct"
+    HELP_ONW = "/help_onw"
+    HELP_CHW = "/help_chw"
+    HELP_CONTACTS = "/help_contacts"
+    HELP_DEL_MESSAGE = "/help_del_message"
+    HELP_DEL_ACCOUNT = "/help_del_account"
+    RULES = "/rules"
+    INSTAGRAM_ANONYMOUS_LINK = "/Instagram"
+    SILENT = "/silent"
+    USER = '/user'
+    REFERRAL = "/link"
+    DELETE_CHAT_HISTORY = "/delhistory"
+    
