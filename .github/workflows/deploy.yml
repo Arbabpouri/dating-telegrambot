@@ -1,0 +1,121 @@
+name: Deploy to Kubernetes
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v3
+        with:
+          version: "latest"
+
+      - name: Set up Kubeconfig
+        run: |
+          mkdir -p ~/.kube
+          echo "${{ secrets.KUBECONFIG }}" | base64 -d > ~/.kube/config
+          chmod 600 ~/.kube/config
+
+      - name: Verify cluster connection
+        run: |
+          kubectl cluster-info
+          kubectl get nodes
+
+      - name: Install envsubst
+        run: sudo apt-get update && sudo apt-get install -y gettext-base
+
+      - name: Prepare deployment manifest
+        run: |
+          # Set image tag and name
+          export TAG=$(git rev-parse --short HEAD)
+          export IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
+
+          # Set all environment variables for envsubst
+          export API_ID="${{ secrets.API_ID }}"
+          export API_HASH="${{ secrets.API_HASH }}"
+          export BOT_TOKEN="${{ secrets.BOT_TOKEN }}"
+          export DEFAULT_ADMINS_USER_ID="${{ secrets.DEFAULT_ADMINS_USER_ID }}"
+          export CREATOR_USER_ID="${{ secrets.CREATOR_USER_ID }}"
+          export MEDIA_CHANNEL="${{ secrets.MEDIA_CHANNEL }}"
+          export ANONYMOUS_MEDIAS_CHANNEL="${{ secrets.ANONYMOUS_MEDIAS_CHANNEL }}"
+          export REPORT_CHANNEL="${{ secrets.REPORT_CHANNEL }}"
+          export ADVANCED_SEARCH_LOG_CHANNEL="${{ secrets.ADVANCED_SEARCH_LOG_CHANNEL }}"
+          export POSTGRES_USER="${{ secrets.POSTGRES_USER }}"
+          export POSTGRES_PASSWORD="${{ secrets.POSTGRES_PASSWORD }}"
+          export POSTGRES_DB="${{ secrets.POSTGRES_DB }}"
+          export REDIS_PASSWOARD="${{ secrets.REDIS_PASSWOARD }}"
+
+          # Substitute environment variables in the deployment manifest
+          envsubst < kubernetes-deployment.yaml > kubernetes-deployment-final.yaml
+
+          echo "Generated deployment manifest for image: ${IMAGE_NAME}:${TAG}"
+          echo "--- Deployment YAML Preview ---"
+          head -50 kubernetes-deployment-final.yaml
+
+      - name: Validate deployment manifest
+        run: |
+          echo "Validating Kubernetes manifest..."
+          kubectl apply --dry-run=client -f kubernetes-deployment-final.yaml
+          echo "✅ Manifest validation successful"
+
+      - name: Deploy to Kubernetes
+        run: |
+          echo "🚀 Deploying to Kubernetes cluster..."
+          kubectl apply -f kubernetes-deployment-final.yaml
+
+          echo "⏳ Waiting for deployment to be ready..."
+          kubectl rollout status deployment/doostino-bot -n doostino-bot --timeout=300s
+
+          echo "✅ Deployment completed successfully!"
+          kubectl get pods -n doostino-bot -l app=doostino-bot
+
+          echo "📊 Deployment details:"
+          kubectl describe deployment/doostino-bot -n doostino-bot
+
+      - name: Post-deployment verification
+        run: |
+          echo "🔍 Verifying deployment health..."
+
+          # Wait a bit for pods to stabilize
+          sleep 30
+
+          # Check pod status
+          echo "Pod status:"
+          kubectl get pods -n doostino-bot -l app=doostino-bot -o wide
+
+          # Check events for any issues
+          echo "Recent events:"
+          kubectl get events -n doostino-bot --sort-by='.lastTimestamp' | tail -10
+
+          # Check if pods are running
+          RUNNING_PODS=$(kubectl get pods -n doostino-bot -l app=doostino-bot -o jsonpath='{.items[?(@.status.phase=="Running")].metadata.name}' | wc -w)
+          if [ "$RUNNING_PODS" -eq 0 ]; then
+            echo "❌ No pods are running. Deployment may have failed."
+            kubectl logs -n doostino-bot -l app=doostino-bot --tail=50
+            exit 1
+          else
+            echo "✅ $RUNNING_PODS pod(s) are running successfully"
+          fi
+
+      - name: Cleanup
+        if: always()
+        run: |
+          echo "🧹 Cleaning up temporary files..."
+          rm -f kubernetes-deployment-final.yaml
+          echo "✅ Cleanup completed"

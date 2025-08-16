@@ -41,19 +41,19 @@ metadata:
   namespace: doostino-bot
 type: Opaque
 stringData:
-  API_ID: "" # Your API_ID
-  API_HASH: "" # Your API_HASH
-  BOT_TOKEN: "" # Your BOT_TOKEN
-  DEFAULT_ADMINS_USER_ID: "" # Comma-separated list of user IDs
-  CREATOR_USER_ID: "" # Your user ID
-  MEDIA_CHANNEL: ""
-  ANONYMOUS_MEDIAS_CHANNEL: ""
-  REPORT_CHANNEL: ""
-  ADVANCED_SEARCH_LOG_CHANNEL: ""
-  POSTGRES_USER: "user"
-  POSTGRES_PASSWORD: "password"
-  POSTGRES_DB: "doostinodb"
-  REDIS_PASSWOARD: "password"
+  API_ID: "${API_ID}"
+  API_HASH: "${API_HASH}"
+  BOT_TOKEN: "${BOT_TOKEN}"
+  DEFAULT_ADMINS_USER_ID: "${DEFAULT_ADMINS_USER_ID}"
+  CREATOR_USER_ID: "${CREATOR_USER_ID}"
+  MEDIA_CHANNEL: "${MEDIA_CHANNEL}"
+  ANONYMOUS_MEDIAS_CHANNEL: "${ANONYMOUS_MEDIAS_CHANNEL}"
+  REPORT_CHANNEL: "${REPORT_CHANNEL}"
+  ADVANCED_SEARCH_LOG_CHANNEL: "${ADVANCED_SEARCH_LOG_CHANNEL}"
+  POSTGRES_USER: "${POSTGRES_USER}"
+  POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+  POSTGRES_DB: "${POSTGRES_DB}"
+  REDIS_PASSWOARD: "${REDIS_PASSWOARD}"
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -98,138 +98,11 @@ spec:
       labels:
         app: doostino-bot
     spec:
-      # If your ghcr.io repository is private, you'll need an image pull secret.
-      # imagePullSecrets:
-      #   - name: ghcr-secret
+      imagePullSecrets:
+        - name: ghcr-secret
       containers:
         - name: doostino-bot
-          image: ghcr.io/hakanestavi/doostino:latest # <-- Replace with your image path
-          imagePullPolicy: Always
-          envFrom:
-            - configMapRef:
-                name: doostino-bot-config
-            - secretRef:
-                name: doostino-bot-secret
-          volumeMounts:
-            - name: bot-session
-              mountPath: /app/DustinoBot.session
-              subPath: DustinoBot.session
-            - name: logs
-              mountPath: /app/logs
-      volumes:
-        - name: bot-session
-          persistentVolumeClaim:
-            claimName: doostino-bot-session-pvc
-        - name: logs
-          persistentVolumeClaim:
-            claimName: doostino-bot-logs-pvc
-      restartPolicy: Always
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: doostino-bot
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: doostino-bot-config
-  namespace: doostino-bot
-data:
-  SESSION_NAME: "DustinoBot"
-  BOT_USERNAME: "DustinoBot"
-  BOT_NAME: "🎭 دوستینو"
-  SUPPORT_USERNAME: "Jarrare"
-  DEFAULT_SUPPORT_CHANNEL_URL: "t.me/MohammadMahdiArbabpouri"
-  DEFAULT_ENTRY_PRIZE: "10"
-  PROFILE_COMPLETE_BONUS: "5"
-  DEFAULT_REFERRAL_BONUS: "1000"
-  TEXT_LONG: "3000"
-  DIRECT_CHAR_MAX: "200"
-  AGE_MIN: "13"
-  AGE_MAX: "68"
-  NAME_LEN_CHAR: "30"
-  CHAT_LEN_CHAR: "200"
-  USERNAME_LIMIT_MIN: "7"
-  USERNAME_LIMIT_MAX: "12"
-  PROFILE_IMAGE_VOLUME_LIMIT: "1024"
-  ACC_CHAT_REQUSET_TIME_LIMIT: "5"
-  SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT: "10"
-  SEND_GPS_HELP_URL: "https://t.me/ModernYar"
-  DB_HOST: "postgres-service"
-  DB_PORT: "5432"
-  REDIS_URL: "redis-service"
-  REDIS_PORT: "6379"
----
-apiVersion: v1
-kind: Secret
-metadata:
-  name: doostino-bot-secret
-  namespace: doostino-bot
-type: Opaque
-stringData:
-  API_ID: "" # Your API_ID
-  API_HASH: "" # Your API_HASH
-  BOT_TOKEN: "" # Your BOT_TOKEN
-  DEFAULT_ADMINS_USER_ID: "" # Comma-separated list of user IDs
-  CREATOR_USER_ID: "" # Your user ID
-  MEDIA_CHANNEL: ""
-  ANONYMOUS_MEDIAS_CHANNEL: ""
-  REPORT_CHANNEL: ""
-  ADVANCED_SEARCH_LOG_CHANNEL: ""
-  POSTGRES_USER: "user"
-  POSTGRES_PASSWORD: "password"
-  POSTGRES_DB: "doostinodb"
-  REDIS_PASSWOARD: "password"
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: doostino-bot-session-pvc
-  namespace: doostino-bot
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: longhorn
-  resources:
-    requests:
-      storage: 1Gi
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: doostino-bot-logs-pvc
-  namespace: doostino-bot
-spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: longhorn
-  resources:
-    requests:
-      storage: 5Gi
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: doostino-bot
-  namespace: doostino-bot
-  labels:
-    app: doostino-bot
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app: doostino-bot
-  template:
-    metadata:
-      labels:
-        app: doostino-bot
-    spec:
-      # If your ghcr.io repository is private, you'll need an image pull secret.
-      # imagePullSecrets:
-      #   - name: ghcr-secret
-      containers:
-        - name: doostino-bot
-          image: ghcr.io/HakanEstavi/doostino:latest # <-- Replace with your image path
+          image: ${IMAGE_NAME}:${TAG}
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
