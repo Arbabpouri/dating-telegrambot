@@ -1,46 +1,56 @@
 # coded with Love by Mohammad Mahdi Arbabpouri
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 
-SESSION_NAME = "DustinoBot"
-API_ID = 12345678
-API_HASH = "your_api_hash_here"
-BOT_TOKEN = "123456:ABC-DEF1234ghIkl-zyx57W2v1u123ew11"
-BOT_USERNAME = "DustinoBot"  # Without @, example Folabetbot
-BOT_NAME = "🎭 دوستینو"
-DEFAULT_ADMINS_USER_ID = {2056493966, } # set data type
-CREATOR_USER_ID = 2056493966
-SUPPORT_USERNAME = "Jarrare" # without @, example Jarrae
+SESSION_NAME = os.getenv("SESSION_NAME", "DustinoBot")
+API_ID = int(os.getenv("API_ID"))
+API_HASH = os.getenv("API_HASH")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
+BOT_USERNAME = os.getenv("BOT_USERNAME", "DustinoBot")
+BOT_NAME = os.getenv("BOT_NAME", "🎭 دوستینو")
+DEFAULT_ADMINS_USER_ID = {
+    int(admin_id)
+    for admin_id in os.getenv("DEFAULT_ADMINS_USER_ID", "").split(",")
+    if admin_id
+}
+CREATOR_USER_ID = int(os.getenv("CREATOR_USER_ID"))
+SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "Jarrare")
 REFERRAL_IMAGE_ADDRESS = r"./images/settings/referral.png"
 BOY_DEFAULT_PROFILE = r"./images/settings/boy.png"
 GIRL_DEFAULT_PROFILE = r"./images/settings/girl.png"
-DEFAULT_SUPPORT_CHANNEL_URL = "t.me/MohammadMahdiArbabpouri" # url form, not username
-DEFAULT_ENTRY_PRIZE = 10
-PROFILE_COMPLETE_BONUS = 5
-DEFAULT_REFERRAL_BONUS = 1000
-TEXT_LONG = 3000
-MEDIA_CHANNEL = 2879653217
-ANONYMOUS_MEDIAS_CHANNEL = 2879653217
-REPORT_CHANNEL = 2879653217
-ADVANCED_SEARCH_LOG_CHANNEL = 2879653217
-DIRECT_CHAR_MAX = 200
-AGE_MIN = 13
-AGE_MAX = 68
-NAME_LEN_CHAR = 30
-CHAT_LEN_CHAR = 200
-USERNAME_LIMIT_MIN = 7
-USERNAME_LIMIT_MAX = 12
-PROFILE_IMAGE_VOLUME_LIMIT = 1024 #kb
-ACC_CHAT_REQUSET_TIME_LIMIT = 5 # minute
-SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT = 10
-SEND_GPS_HELP_URL = "https://t.me/ModernYar"
+DEFAULT_SUPPORT_CHANNEL_URL = os.getenv(
+    "DEFAULT_SUPPORT_CHANNEL_URL", "t.me/MohammadMahdiArbabpouri"
+)
+DEFAULT_ENTRY_PRIZE = int(os.getenv("DEFAULT_ENTRY_PRIZE", 10))
+PROFILE_COMPLETE_BONUS = int(os.getenv("PROFILE_COMPLETE_BONUS", 5))
+DEFAULT_REFERRAL_BONUS = int(os.getenv("DEFAULT_REFERRAL_BONUS", 1000))
+TEXT_LONG = int(os.getenv("TEXT_LONG", 3000))
+MEDIA_CHANNEL = int(os.getenv("MEDIA_CHANNEL"))
+ANONYMOUS_MEDIAS_CHANNEL = int(os.getenv("ANONYMOUS_MEDIAS_CHANNEL"))
+REPORT_CHANNEL = int(os.getenv("REPORT_CHANNEL"))
+ADVANCED_SEARCH_LOG_CHANNEL = int(os.getenv("ADVANCED_SEARCH_LOG_CHANNEL"))
+DIRECT_CHAR_MAX = int(os.getenv("DIRECT_CHAR_MAX", 200))
+AGE_MIN = int(os.getenv("AGE_MIN", 13))
+AGE_MAX = int(os.getenv("AGE_MAX", 68))
+NAME_LEN_CHAR = int(os.getenv("NAME_LEN_CHAR", 30))
+CHAT_LEN_CHAR = int(os.getenv("CHAT_LEN_CHAR", 200))
+USERNAME_LIMIT_MIN = int(os.getenv("USERNAME_LIMIT_MIN", 7))
+USERNAME_LIMIT_MAX = int(os.getenv("USERNAME_LIMIT_MAX", 12))
+PROFILE_IMAGE_VOLUME_LIMIT = int(os.getenv("PROFILE_IMAGE_VOLUME_LIMIT", 1024))  # kb
+ACC_CHAT_REQUSET_TIME_LIMIT = int(os.getenv("ACC_CHAT_REQUSET_TIME_LIMIT", 5))  # minute
+SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT = int(
+    os.getenv("SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT", 10)
+)
+SEND_GPS_HELP_URL = os.getenv("SEND_GPS_HELP_URL", "https://t.me/ModernYar")
 
-REDIS_URL = "127.0.0.1"
-REDIS_PORT = 6379
-REDIS_PASSWOARD = "&@HKJASNdjksan*UOqw1"
+REDIS_URL = os.getenv("REDIS_URL", "127.0.0.1")
+REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
+REDIS_PASSWOARD = os.getenv("REDIS_PASSWOARD")
 
 
-DEFAULT_RULES_TEXT = (
-"""
+DEFAULT_RULES_TEXT = """
 🚫 قوانین استفاده از چتوگرام
 
 موارد زیر باعث مسدود شدن دائمی کاربر خواهد شد
@@ -65,10 +75,8 @@ DEFAULT_RULES_TEXT = (
 
 🔸 - راهنما : /help
 """
-)
 
-DEFAULT_HELP_TEXT = (
-f"""
+DEFAULT_HELP_TEXT = f"""
 🔹راهنمای استفاده از ربات:
 
 من اینجام که کمکت کنم! برای دریافت راهنمایی در مورد هر موضوع، کافیه دستور آبی رنگی که مقابل اون سوال هست رو لمس کنی:
@@ -100,4 +108,3 @@ f"""
 👨‍💻 ارتباط با پشتیبانی ربات:
 @{SUPPORT_USERNAME}
 """
-)
