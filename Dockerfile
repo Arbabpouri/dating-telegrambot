@@ -25,8 +25,18 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy the rest of the application's code into the container at /app
 COPY . /app/
 
-# Run alembic migrations
-RUN cd /app/bot/ && alembic upgrade head
+# Install system dependencies for potential native packages
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create a startup script
+RUN echo '#!/bin/bash\n\
+echo "Starting Doostino Bot..."\n\
+echo "Running database migrations..."\n\
+cd /app/bot && alembic upgrade head\n\
+echo "Migrations completed. Starting bot..."\n\
+python /app/bot/main.py' > /app/start.sh && chmod +x /app/start.sh
 
 # Command to run the application
-CMD ["python", "bot/main.py"]
+CMD ["/app/start.sh"]

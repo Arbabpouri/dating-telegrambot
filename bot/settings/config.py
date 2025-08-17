@@ -4,18 +4,42 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+
+def get_env_int(key, default=None):
+    """Get environment variable as integer with better error handling"""
+    value = os.getenv(key)
+    if value is None or value == "":
+        if default is not None:
+            return default
+        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+    try:
+        return int(value)
+    except ValueError:
+        raise ValueError(
+            f"Environment variable '{key}' must be a valid integer, got: '{value}'"
+        )
+
+
+def get_env_str(key, default=None):
+    """Get environment variable as string with better error handling"""
+    value = os.getenv(key, default)
+    if value is None or (value == "" and default is None):
+        raise ValueError(f"Required environment variable '{key}' is not set or empty")
+    return value
+
+
 SESSION_NAME = os.getenv("SESSION_NAME", "DustinoBot")
-API_ID = int(os.getenv("API_ID"))
-API_HASH = os.getenv("API_HASH")
-BOT_TOKEN = os.getenv("BOT_TOKEN")
+API_ID = get_env_int("API_ID")
+API_HASH = get_env_str("API_HASH")
+BOT_TOKEN = get_env_str("BOT_TOKEN")
 BOT_USERNAME = os.getenv("BOT_USERNAME", "DustinoBot")
 BOT_NAME = os.getenv("BOT_NAME", "🎭 دوستینو")
 DEFAULT_ADMINS_USER_ID = {
     int(admin_id)
     for admin_id in os.getenv("DEFAULT_ADMINS_USER_ID", "").split(",")
-    if admin_id
+    if admin_id.strip()
 }
-CREATOR_USER_ID = int(os.getenv("CREATOR_USER_ID"))
+CREATOR_USER_ID = get_env_int("CREATOR_USER_ID")
 SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "Jarrare")
 REFERRAL_IMAGE_ADDRESS = r"./images/settings/referral.png"
 BOY_DEFAULT_PROFILE = r"./images/settings/boy.png"
@@ -27,10 +51,10 @@ DEFAULT_ENTRY_PRIZE = int(os.getenv("DEFAULT_ENTRY_PRIZE", 10))
 PROFILE_COMPLETE_BONUS = int(os.getenv("PROFILE_COMPLETE_BONUS", 5))
 DEFAULT_REFERRAL_BONUS = int(os.getenv("DEFAULT_REFERRAL_BONUS", 1000))
 TEXT_LONG = int(os.getenv("TEXT_LONG", 3000))
-MEDIA_CHANNEL = int(os.getenv("MEDIA_CHANNEL"))
-ANONYMOUS_MEDIAS_CHANNEL = int(os.getenv("ANONYMOUS_MEDIAS_CHANNEL"))
-REPORT_CHANNEL = int(os.getenv("REPORT_CHANNEL"))
-ADVANCED_SEARCH_LOG_CHANNEL = int(os.getenv("ADVANCED_SEARCH_LOG_CHANNEL"))
+MEDIA_CHANNEL = get_env_int("MEDIA_CHANNEL")
+ANONYMOUS_MEDIAS_CHANNEL = get_env_int("ANONYMOUS_MEDIAS_CHANNEL")
+REPORT_CHANNEL = get_env_int("REPORT_CHANNEL")
+ADVANCED_SEARCH_LOG_CHANNEL = get_env_int("ADVANCED_SEARCH_LOG_CHANNEL")
 DIRECT_CHAR_MAX = int(os.getenv("DIRECT_CHAR_MAX", 200))
 AGE_MIN = int(os.getenv("AGE_MIN", 13))
 AGE_MAX = int(os.getenv("AGE_MAX", 68))
