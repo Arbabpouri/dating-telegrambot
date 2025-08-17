@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . /app/
 
 # Run alembic migrations
-RUN alembic upgrade head
+RUN cd /app/bot/ && alembic upgrade head
 
 # Command to run the application
 CMD ["python", "bot/main.py"]
