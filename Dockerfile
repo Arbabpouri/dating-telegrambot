@@ -1,6 +1,18 @@
 # Use an official Python runtime as a parent image
 FROM python:3.11-slim
 
+# Set environment variables to prevent Python from writing pyc files to disc
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+# Build arguments for API credentials
+ARG API_ID
+ARG API_HASH
+
+# Set environment variables from build arguments
+ENV API_ID=${API_ID}
+ENV API_HASH=${API_HASH}
+
 # Set the working directory in the container
 WORKDIR /app
 
