@@ -78,8 +78,7 @@ jobs:
 
       - name: Prepare deployment manifest
         run: |
-          # Use the commit SHA as the tag for precise versioning
-          export TAG="main-${{ github.sha }}"
+          export TAG="main-$(echo ${{ github.sha }} | cut -c1-7)"
           export IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
 
           echo "🔍 Deploying image: ${IMAGE_NAME}:${TAG}"
