@@ -45,7 +45,7 @@ REFERRAL_IMAGE_ADDRESS = r"./images/settings/referral.png"
 BOY_DEFAULT_PROFILE = r"./images/settings/boy.png"
 GIRL_DEFAULT_PROFILE = r"./images/settings/girl.png"
 DEFAULT_SUPPORT_CHANNEL_URL = os.getenv(
-    "DEFAULT_SUPPORT_CHANNEL_URL", "t.me/MohammadMahdiArbabpouri"
+    "DEFAULT_SUPPORT_CHANNEL_URL", "t.me/"
 )
 DEFAULT_ENTRY_PRIZE = int(os.getenv("DEFAULT_ENTRY_PRIZE", 10))
 PROFILE_COMPLETE_BONUS = int(os.getenv("PROFILE_COMPLETE_BONUS", 5))
@@ -67,7 +67,7 @@ ACC_CHAT_REQUSET_TIME_LIMIT = int(os.getenv("ACC_CHAT_REQUSET_TIME_LIMIT", 5))  
 SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT = int(
     os.getenv("SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT", 10)
 )
-SEND_GPS_HELP_URL = os.getenv("SEND_GPS_HELP_URL", "https://t.me/ModernYar")
+SEND_GPS_HELP_URL = os.getenv("SEND_GPS_HELP_URL", "https://t.me/")
 
 REDIS_URL = os.getenv("REDIS_URL", "127.0.0.1")
 REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))

@@ -12,8 +12,8 @@ data:
   SESSION_NAME: "DustinoBot"
   BOT_USERNAME: "DustinoBot"
   BOT_NAME: "🎭 دوستینو"
-  SUPPORT_USERNAME: "Jarrare"
-  DEFAULT_SUPPORT_CHANNEL_URL: "t.me/MohammadMahdiArbabpouri"
+  SUPPORT_USERNAME: "SUPPORT"
+  DEFAULT_SUPPORT_CHANNEL_URL: ""
   DEFAULT_ENTRY_PRIZE: "10"
   PROFILE_COMPLETE_BONUS: "5"
   DEFAULT_REFERRAL_BONUS: "1000"
@@ -29,9 +29,9 @@ data:
   ACC_CHAT_REQUSET_TIME_LIMIT: "5"
   SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT: "10"
   SEND_GPS_HELP_URL: "https://t.me/ModernYar"
-  DB_HOST: "postgres-service"
+  DB_HOST: "postgresql.postgresql.svc.cluster.local"
   DB_PORT: "5432"
-  REDIS_URL: "redis-service"
+  REDIS_URL: "redis-master.redis.svc.cluster.local"
   REDIS_PORT: "6379"
 ---
 apiVersion: v1
