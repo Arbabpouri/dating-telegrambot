@@ -28,7 +28,7 @@ data:
   PROFILE_IMAGE_VOLUME_LIMIT: "1024"
   ACC_CHAT_REQUSET_TIME_LIMIT: "5"
   SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT: "10"
-  SEND_GPS_HELP_URL: "https://t.me/ModernYar"
+  SEND_GPS_HELP_URL: "https://t.me/"
   DB_HOST: "postgresql.postgresql.svc.cluster.local"
   DB_PORT: "5432"
   REDIS_URL: "redis-master.redis.svc.cluster.local"
