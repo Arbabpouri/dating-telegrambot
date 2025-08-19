@@ -56,10 +56,10 @@ jobs:
             API_HASH=${{ secrets.API_HASH }}
           cache-from: |
             type=gha
-            type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache
+            type=registry,ref=ghcr.io/hakanestavi/doostino:buildcache
           cache-to: |
             type=gha,mode=max
-            type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache,mode=max
+            type=registry,ref=ghcr.io/hakanestavi/doostino:buildcache,mode=max
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
