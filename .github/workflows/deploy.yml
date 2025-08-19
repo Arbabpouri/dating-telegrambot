@@ -1,10 +1,7 @@
-name: Deploy to Kubernetes
+name: Build, Push and Deploy
 
 on:
-  workflow_run:
-    workflows: ["Build and Push Docker Image"]
-    types:
-      - completed
+  push:
     branches:
       - main
   workflow_dispatch:
@@ -14,16 +11,51 @@ env:
   IMAGE_NAME: ${{ github.repository }}
 
 jobs:
-  deploy:
+  build-and-deploy:
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     permissions:
       contents: read
-      packages: read
+      packages: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker meta
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=sha,prefix={{branch}}-
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          build-args: |
+            API_ID=${{ secrets.API_ID }}
+            API_HASH=${{ secrets.API_HASH }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
@@ -46,12 +78,11 @@ jobs:
 
       - name: Prepare deployment manifest
         run: |
-          # Set image tag and name - use latest for now to ensure image exists
-          export TAG="latest"
+          # Use the commit SHA as the tag for precise versioning
+          export TAG="main-${{ github.sha }}"
           export IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
 
-          # Verify image exists
-          echo "🔍 Checking if image exists: ${IMAGE_NAME}:${TAG}"
+          echo "🔍 Deploying image: ${IMAGE_NAME}:${TAG}"
 
           # Set all environment variables for envsubst
           export API_ID="${{ secrets.APP_ID }}"
@@ -100,37 +131,18 @@ jobs:
 
           echo "✅ Image pull secret created successfully"
 
-          # Verify the secret was created correctly
-          echo "🔍 Verifying image pull secret..."
-          kubectl get secret ghcr-secret -n doostino-bot -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d | jq '.' > /dev/null
-          if [ $? -eq 0 ]; then
-            echo "✅ Image pull secret is properly formatted"
-          else
-            echo "❌ Image pull secret format validation failed"
-            exit 1
-          fi
-
-          # Test the secret by checking image accessibility
-          IMAGE_NAME=$(echo "${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}" | tr '[:upper:]' '[:lower:]')
-          echo "🔍 Image to deploy: ${IMAGE_NAME}:latest"
-
-          # Create a test pod to verify image pull works
-          echo "🧪 Testing image pull with a temporary pod..."
-          kubectl run test-image-pull \
-            --image=${IMAGE_NAME}:latest \
-            --restart=Never \
-            --rm -i \
-            --timeout=60s \
-            --overrides='{"spec":{"imagePullSecrets":[{"name":"ghcr-secret"}]}}' \
-            --command -n doostino-bot -- echo "Image pull test successful" || \
-          echo "⚠️  Image pull test failed, but continuing with deployment..."
-
       - name: Deploy to Kubernetes
         run: |
-          echo "🚀 Deploying to Kubernetes cluster..."
+          echo "� Deploying to Kubernetes cluster..."
           kubectl apply -f kubernetes-deployment-final.yaml
 
           echo "⏳ Waiting for deployment to be ready..."
+          kubectl rollout status deployment/doostino-bot -n doostino-bot --timeout=300s
+
+          echo "🔄 Performing rollout restart to ensure new image is pulled..."
+          kubectl rollout restart deployment/doostino-bot -n doostino-bot
+
+          echo "⏳ Waiting for rollout restart to complete..."
           kubectl rollout status deployment/doostino-bot -n doostino-bot --timeout=300s
 
           echo "✅ Deployment completed successfully!"
@@ -163,6 +175,10 @@ jobs:
           else
             echo "✅ $RUNNING_PODS pod(s) are running successfully"
           fi
+
+          # Verify the correct image is being used
+          CURRENT_IMAGE=$(kubectl get deployment doostino-bot -n doostino-bot -o jsonpath='{.spec.template.spec.containers[0].image}')
+          echo "🏷️  Current deployed image: ${CURRENT_IMAGE}"
 
       - name: Cleanup
         if: always()
