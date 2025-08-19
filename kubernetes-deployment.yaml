@@ -104,11 +104,201 @@ spec:
         - name: doostino-bot
           image: ${IMAGE_NAME}:${TAG}
           imagePullPolicy: Always
-          envFrom:
-            - configMapRef:
-                name: doostino-bot-config
-            - secretRef:
-                name: doostino-bot-secret
+          # resources:
+          #   requests:
+          #     memory: "256Mi"
+          #     cpu: "100m"
+          #   limits:
+          #     memory: "512Mi"
+          #     cpu: "500m"
+          env:
+            # Secret environment variables
+            - name: API_ID
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: API_ID
+            - name: API_HASH
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: API_HASH
+            - name: BOT_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: BOT_TOKEN
+            - name: DEFAULT_ADMINS_USER_ID
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: DEFAULT_ADMINS_USER_ID
+            - name: CREATOR_USER_ID
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: CREATOR_USER_ID
+            - name: MEDIA_CHANNEL
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: MEDIA_CHANNEL
+            - name: ANONYMOUS_MEDIAS_CHANNEL
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: ANONYMOUS_MEDIAS_CHANNEL
+            - name: REPORT_CHANNEL
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: REPORT_CHANNEL
+            - name: ADVANCED_SEARCH_LOG_CHANNEL
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: ADVANCED_SEARCH_LOG_CHANNEL
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: POSTGRES_PASSWORD
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: POSTGRES_DB
+            - name: REDIS_PASSWOARD
+              valueFrom:
+                secretKeyRef:
+                  name: doostino-bot-secret
+                  key: REDIS_PASSWOARD
+            # ConfigMap environment variables
+            - name: SESSION_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: SESSION_NAME
+            - name: BOT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: BOT_USERNAME
+            - name: BOT_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: BOT_NAME
+            - name: SUPPORT_USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: SUPPORT_USERNAME
+            - name: DEFAULT_SUPPORT_CHANNEL_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DEFAULT_SUPPORT_CHANNEL_URL
+            - name: DEFAULT_ENTRY_PRIZE
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DEFAULT_ENTRY_PRIZE
+            - name: PROFILE_COMPLETE_BONUS
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: PROFILE_COMPLETE_BONUS
+            - name: DEFAULT_REFERRAL_BONUS
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DEFAULT_REFERRAL_BONUS
+            - name: TEXT_LONG
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: TEXT_LONG
+            - name: DIRECT_CHAR_MAX
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DIRECT_CHAR_MAX
+            - name: AGE_MIN
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: AGE_MIN
+            - name: AGE_MAX
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: AGE_MAX
+            - name: NAME_LEN_CHAR
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: NAME_LEN_CHAR
+            - name: CHAT_LEN_CHAR
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: CHAT_LEN_CHAR
+            - name: USERNAME_LIMIT_MIN
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: USERNAME_LIMIT_MIN
+            - name: USERNAME_LIMIT_MAX
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: USERNAME_LIMIT_MAX
+            - name: PROFILE_IMAGE_VOLUME_LIMIT
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: PROFILE_IMAGE_VOLUME_LIMIT
+            - name: ACC_CHAT_REQUSET_TIME_LIMIT
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: ACC_CHAT_REQUSET_TIME_LIMIT
+            - name: SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT
+            - name: SEND_GPS_HELP_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: SEND_GPS_HELP_URL
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: DB_PORT
+            - name: REDIS_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: REDIS_URL
+            - name: REDIS_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: doostino-bot-config
+                  key: REDIS_PORT
           volumeMounts:
             - name: bot-session
               mountPath: /app/DustinoBot.session
