@@ -12,7 +12,7 @@ from settings.database import UserModel, Genders
 redis_client = redis.Redis(
     host=REDIS_URL, 
     port=REDIS_PORT,
-    db=1, 
+    db=0, 
     password=REDIS_PASSWOARD
 )
 
