@@ -12,14 +12,14 @@ from settings.database import UserModel, Genders
 redis_client = redis.Redis(
     host=REDIS_URL, 
     port=REDIS_PORT,
-    db=0, 
-    # password=REDIS_PASSWOARD
+    db=1, 
+    password=REDIS_PASSWOARD
 )
 
 redis_om_db = get_redis_connection(
     host=REDIS_URL,
     port=REDIS_PORT,
-    # password=REDIS_PASSWOARD,
+    password=REDIS_PASSWOARD,
     decode_responses=True,
 )
 

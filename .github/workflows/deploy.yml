@@ -54,8 +54,12 @@ jobs:
           build-args: |
             API_ID=${{ secrets.API_ID }}
             API_HASH=${{ secrets.API_HASH }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: |
+            type=gha
+            type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache
+          cache-to: |
+            type=gha,mode=max
+            type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:buildcache,mode=max
 
       - name: Set up kubectl
         uses: azure/setup-kubectl@v3
