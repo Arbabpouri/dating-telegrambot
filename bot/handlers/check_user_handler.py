@@ -35,26 +35,21 @@ from settings.strings import (
 @client.on(event=CallbackQuery(func=lambda event: event.is_private))
 async def check_user_inline(event: CallbackQuery.Event) -> None:
     
-    try:
+    invited_by = None
+    data = str(event.data.decode())
 
-        invited_by = None
-        data = str(event.data.decode())
-
-        if data.startswith(str(InlineButtonsData.JOINED_IN_CHANNEL.decode())):
-            
-            await event.delete()
-            invited_by = data.split("_")[-1]
-            invited_by = int(invited_by) if invited_by.isnumeric() else None
+    if data.startswith(str(InlineButtonsData.JOINED_IN_CHANNEL.decode())):
         
-        if not await check_user(event, invited_by):
-            raise StopPropagation
-        
-        if data.startswith(str(InlineButtonsData.JOINED_IN_CHANNEL.decode())):
-            await event.respond(START_MENU, buttons=TextButtons.START_MENU)
-            raise StopPropagation
+        await event.delete()
+        invited_by = data.split("_")[-1]
+        invited_by = int(invited_by) if invited_by.isnumeric() else None
     
-    except Exception as e:
-        print(e)
+    if not await check_user(event, invited_by):
+        raise StopPropagation
+    
+    if data.startswith(str(InlineButtonsData.JOINED_IN_CHANNEL.decode())):
+        await event.respond(START_MENU, buttons=TextButtons.START_MENU)
+        raise StopPropagation
             
 
 # NewMessage handler, get user gender
@@ -221,37 +216,32 @@ async def get_name(event: Message) -> None:
 @client.on(event=NewMessage(pattern=r".*", incoming=True, func=lambda event: event.is_private))
 async def check_user_text(event: Message) -> None:
 
-    try:
+    invited_by = None
+    text = str(event.message.message)
+    message_to_user = None
 
-        invited_by = None
-        text = str(event.message.message)
-        message_to_user = None
-
-        if text.startswith(f"{Commands.START} "):
-            
-            start_code = text.split(" ")[-1]
-            
-            with SessionLocal() as session:
-                message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
-
-                if not message_to_user:
-
-                    invited_by = int(start_code) if start_code.isnumeric() else None
-
-        if not await check_user(event, invited_by):
-
-            raise StopPropagation
+    if text.startswith(f"{Commands.START} "):
         
-        elif message_to_user:
-            
-            set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
-            await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
-            raise StopPropagation
+        start_code = text.split(" ")[-1]
         
-        elif text.startswith(Commands.START):
-            delete_step(event.sender_id)
-            await event.respond(START_MENU, buttons=TextButtons.START_MENU)
-            raise StopPropagation
-            
-    finally:
-        pass
+        with SessionLocal() as session:
+            message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
+
+            if not message_to_user:
+
+                invited_by = int(start_code) if start_code.isnumeric() else None
+
+    if not await check_user(event, invited_by):
+
+        raise StopPropagation
+    
+    elif message_to_user:
+        
+        set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
+        await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
+        raise StopPropagation
+    
+    elif text.startswith(Commands.START):
+        delete_step(event.sender_id)
+        await event.respond(START_MENU, buttons=TextButtons.START_MENU)
+        raise StopPropagation
