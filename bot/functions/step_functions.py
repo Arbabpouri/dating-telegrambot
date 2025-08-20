@@ -117,7 +117,6 @@ class ChatManagment:
 
                     if search_peers:
                         room = ChatRedisModel(
-                            chat_id=shortuuid.uuid()[:8],
                             user_one=user_id,
                             user_one_gender=user_gender,
                             user_one_age=user.age,
@@ -126,7 +125,6 @@ class ChatManagment:
                         )
                     else:
                         room = ChatRedisModel(
-                            chat_id=shortuuid.uuid()[:8],
                             user_one=user_id,
                             user_one_gender=user_gender,
                             user_one_age=user.age,
@@ -157,7 +155,6 @@ class ChatManagment:
         except NotFoundError:
 
             room = ChatRedisModel(
-                chat_id=shortuuid.uuid()[:8],
                 user_one=user_one.user_id,
                 user_one_gender=user_one.gender,
                 user_two=user_two.user_id,
