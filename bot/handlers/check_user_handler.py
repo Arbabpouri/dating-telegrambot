@@ -1,3 +1,4 @@
+from hashids import Hashids
 from telethon.events import NewMessage, CallbackQuery, StopPropagation
 from telethon.custom import Message, Button
 from buttons.inline_buttons import InlineButtonsData
@@ -228,8 +229,8 @@ async def check_user_text(event: Message) -> None:
             message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
 
             if not message_to_user:
-
-                invited_by = int(start_code) if start_code.isnumeric() else None
+                hashid = Hashids()
+                invited_by = int(hashid.decode(start_code)[0]) if start_code and int(hashid.decode(start_code)[0]) != event.sender_id else None
 
     if not await check_user(event, invited_by):
 
