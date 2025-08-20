@@ -1455,52 +1455,38 @@ async def search_user_with_username(event: Message) -> None:
         username = str(event.message.message).split("_")[-1]
 
         with SessionLocal() as session:
-            print(1)
 
             user = session.query(UserModel).filter_by(username=username).first()
 
             if not user:
                 await event.reply(USER_NOT_FOUND, buttons=TextButtons.START_MENU)
                 return
-            
-            print(2)
-            
+                        
             me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             user_step = get_user_step(user.user_id)
             is_chating = True if user_step and user_step.step == Parts.CHAT else False
-            print(3)
+
+            if user.profile_address in (BOY_DEFAULT_PROFILE, GIRL_DEFAULT_PROFILE):
+
+                profile = user.profile_address
             
-            profile = user.profile_address
+            else:
 
-            if user.profile_address not in (BOY_DEFAULT_PROFILE, GIRL_DEFAULT_PROFILE):
-                print(4)
+                channel, post_id = user.profile_address.split('/')
+                get_profile = await client.get_messages(
+                    PeerChannel(int(channel)),
+                    ids=int(post_id)
+                )
 
-                channel_id, post_id = profile.split('/')
+                if get_profile and get_profile.media and get_profile.media.photo:
+                    profile = get_profile.media
                 
-                if not (channel_id.isnumeric() and post_id.isnumeric()):
-                    print(5)
-                    return
-                
-                print(6)
-                
-                channel_id = int(channel_id)
-                post_id = int(post_id)
+                else:
 
-                print(7)
-
-                try:
-                    profile = await client.get_messages(PeerChannel(channel_id), ids=post_id)
-                    print(8)
-
-                    if not profile:
-                        print(9)
-                        profile = BOY_DEFAULT_PROFILE if user.gender == Genders.MALE else GIRL_DEFAULT_PROFILE
-                        user.profile_address = profile
-                        session.commit()
-
-                except Exception as e: 
-                    print('error in send user info :', e)
-            print(10)
+                    user.profile_address = BOY_DEFAULT_PROFILE if user.gender == Genders.MALE else GIRL_DEFAULT_PROFILE
+                    profile = user.profile_address
+                    session.commit()
+                        
             await client.send_file(
                 event.chat_id,
                 file=profile,
