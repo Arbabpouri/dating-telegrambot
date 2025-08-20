@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 from jdatetime import datetime as jdatetime
 from typing import Iterable, Optional, List
 from pydantic import BaseModel, field_validator
-from buttons.commands import Commands
+
 from models.channel_model import ChannelModel
 from models.config_model import ConfigsModel
 from models.user_model import UserModel, Genders
@@ -20,8 +20,9 @@ from settings.config import (
     ACC_CHAT_REQUSET_TIME_LIMIT,
     DIRECT_CHAR_MAX,
 )
-from buttons.inline_buttons import InlineButtonString
 from buttons.commands import Commands
+from buttons.inline_buttons import InlineButtonString
+from buttons.text_buttons import TextButtonsString
 from functions.step_functions import get_user_step, Parts
 from functions.gps_functions import get_distance
 
@@ -85,13 +86,13 @@ def my_account(user: UserModel) -> str:
         f"تنظیم حالت سایلنت : {Commands.SILENT}"
     )
 
-def referral_banner(user_id: int, referral_info: ConfigsModel) -> str:
+def referral_banner(referral_code: int, referral_info: ConfigsModel) -> str:
     return (
         "⚠️ با دوستینو دوستی نو داشته باش\n\n"
 
         f"🎁 به کاربرای جدید هم {referral_info.entry_prize:,} تومان هدیه خوش آمدگویی میده از دستش نده 🥳👇\n\n"
 
-        f"https://t.me/{BOT_USERNAME}/?start={user_id}"
+        f"https://t.me/{BOT_USERNAME}/?start={referral_code}"
     )
 
 def referral_reply(user: UserModel, referral_info: ConfigsModel) -> str:
@@ -910,10 +911,10 @@ HELP_CONTACTS = (
 )
 
 HELP_DEL_MESSAGE = (
-"""
+f"""
 🔹  آموزش حذف پیام در چت
 
-هر پیامی که تو چت فرستادی و میخوای حذفش کنی کافیه ریپلایش کنی و کلمه «حذف» رو تایپ کنی تا از چت مخاطبت حذف بشه.
+هر پیامی که تو چت فرستادی و میخوای حذفش کنی کافیه ریپلایش کنی و کلمه «{TextButtonsString.DELETE_MESSAGE_IN_CHAT}» یا دستور  «  {Commands.DELETE_MESSAGE_IN_CHAT} » رو تایپ کنی تا از چت مخاطبت حذف بشه.
 
 🔸 - راهنما : /help
 """
