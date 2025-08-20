@@ -534,15 +534,30 @@ async def show_recent_conversations(event: CallbackQuery.Event) -> None:
             start = (number - 1) * SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT
             end = start + SHOW_LIKERS_FOLLERS_FOLLOWINGS_LIMIT
 
-            user_q = session.query(UserModel).filter(
-                or_(ChatHistory.user_one_id == event.sender_id, ChatHistory.user_two_id == event.sender_id)
+            user_q = (
+                session.query(UserModel)
+                .join(
+                    ChatHistory,
+                    or_(
+                        ChatHistory.user_one_id == UserModel.user_id,
+                        ChatHistory.user_two_id == UserModel.user_id
+                    )
+                )
+                .filter(
+                    or_(
+                        ChatHistory.user_one_id == event.sender_id,
+                        ChatHistory.user_two_id == event.sender_id
+                    )
+                )
+                .filter(UserModel.user_id != event.sender_id)
             )
+
             users = user_q.slice(start, end).all()
             users_num = user_q.count()
 
             await event.delete()
             await event.respond(
-                show_users(user, users),
+                show_users(user, users, ShowUserTypes.CHAT_HISTORY),
                 buttons=InlineButtons.show_chat_history(number, is_end=True if users_num <= end else False)
             )
     
@@ -657,7 +672,7 @@ async def user_account_info(event: Message) -> None:
 
                     user.profile_address = BOY_DEFAULT_PROFILE if user.gender == Genders.MALE else GIRL_DEFAULT_PROFILE
                     profile = user.profile_address
-                    session.commit()
+
             
             msg = await client.send_file(
                 event.chat_id, 
