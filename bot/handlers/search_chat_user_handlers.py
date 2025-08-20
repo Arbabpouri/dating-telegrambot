@@ -8,6 +8,7 @@ from telethon.types import PeerChannel, PeerUser, KeyboardButtonCallback, InputP
 from telethon.tl.types import Updates, UpdateShortSentMessage, UpdateBotMessageReaction
 from telethon.tl.functions.messages import SendMessageRequest, SendMediaRequest, SendReactionRequest
 from telethon.custom import Message
+from handlers.user_profile_handlers import user_account_info
 from buttons.commands import Commands
 from buttons.text_buttons import TextButtonsString, TextButtons
 from buttons.inline_buttons import InlineButtons, InlineButtonsData, InlineButtonString, SearchBy, AdvancedSearchOrderBy
@@ -786,6 +787,7 @@ async def search_show_user(event: CallbackQuery.Event) -> None:
             
             users_q = session.query(UserModel)
             user = users_q.filter_by(user_id=event.sender_id).first()
+            users_q = users_q.filter(UserModel.user_id != event.sender_id)
 
             if gender == Genders.MALE:
 
@@ -1151,6 +1153,7 @@ async def advanced_search_with_order(event: CallbackQuery.Event) -> None:
         with SessionLocal() as session:
 
             users_query = session.query(UserModel)
+            users_query = users_query.filter(UserModel.user_id != event.sender_id)
 
             # filter genders
             if info.gender == GendersStrings.MALE:
@@ -1307,6 +1310,7 @@ async def search_user_for_chat(event: CallbackQuery.Event) -> None:
                 )
 
                 session.add(chat)
+                session.commit()
 
                 return
             
@@ -1374,19 +1378,19 @@ async def acc_end_chat(event: CallbackQuery.Event) -> None:
                 session.commit()
             
             another_user = get_room.user_two if event.sender_id == get_room.user_one else get_room.user_one
-            another_user_db = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            another_user_db = session.query(UserModel).filter_by(user_id=another_user).first()
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
             delete_step(event.sender_id)
             delete_step(another_user)
 
-            await event.respond(end_chat(user, True))
+            await event.respond(end_chat(another_user_db, True))
             await event.respond(delete_chat_history(chat_id=chat_id), buttons=TextButtons.START_MENU)
 
             if another_user_db:
             
                 try:
-                    await client.send_message(PeerUser(another_user), end_chat(another_user_db, False))
+                    await client.send_message(PeerUser(another_user), end_chat(user, False))
                     await client.send_message(PeerUser(another_user), delete_chat_history(chat_id=chat_id), buttons=TextButtons.START_MENU)
 
                 except:
@@ -1463,6 +1467,13 @@ async def search_user_with_username(event: Message) -> None:
                 return
                         
             me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+
+            if me.user_id == user.user_id:
+                try:
+                    await user_account_info(event=event)
+                except: pass
+                return
+
             user_step = get_user_step(user.user_id)
             is_chating = True if user_step and user_step.step == Parts.CHAT else False
 
@@ -1596,8 +1607,6 @@ async def users_chat_manage(event: Message) -> None:
                     else:
                         
                         event.message.message = f"{Commands.USER}_{another_user_db.username}"
-                    
-                    
 
                     await client.send_message(PeerUser(another_user), USER_SHOWED_YOUR_PROFILE, buttons=TextButtons.chat_buttons(another_user_db.private_chat_status))
                     await search_user_with_username(event)
@@ -1623,6 +1632,25 @@ async def users_chat_manage(event: Message) -> None:
 
                     await event.reply(quest_for_end_chat(another_user_db), buttons=InlineButtons.end_chat(get_room.chat_id))
                     return
+                
+                elif text in (Commands.DELETE_MESSAGE_IN_CHAT, TextButtonsString.DELETE_MESSAGE_IN_CHAT) and event.reply_to_msg_id:
+                    message = await event.get_reply_message()
+
+                    if not message.from_id:
+                        
+                        find_message = await chat_managment.get_message(get_room.chat_id, user_sender=event.sender_id, message_id_in_sender_pv=message.id, delete_finded_messages=True)
+                        if find_message:
+                            message_id_in_geter_pv = find_message[0].message_in_geter_pv
+                            try:
+                                await client.delete_messages(PeerUser(another_user), message_ids=message_id_in_geter_pv)
+                            except:
+                                pass
+                        
+                        await event.delete()
+                        await message.delete()
+                            
+                        
+                        return
 
             try:
 
