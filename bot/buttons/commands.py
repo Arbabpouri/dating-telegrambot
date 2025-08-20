@@ -11,12 +11,12 @@ class Commands:
     HELP_ONW = "/help_onw"
     HELP_CHW = "/help_chw"
     HELP_CONTACTS = "/help_contacts"
-    HELP_DEL_MESSAGE = "/help_del_message"
-    HELP_DEL_ACCOUNT = "/help_del_account"
+    HELP_DEL_MESSAGE = "/help_deleteMessage"
+    HELP_DEL_ACCOUNT = "/help_deleteAccount"
     RULES = "/rules"
     INSTAGRAM_ANONYMOUS_LINK = "/Instagram"
     SILENT = "/silent"
     USER = '/user'
     REFERRAL = "/link"
     DELETE_CHAT_HISTORY = "/delhistory"
-    
+    DELETE_MESSAGE_IN_CHAT = "/del"    
