@@ -23,7 +23,11 @@ redis_om_db = get_redis_connection(
     decode_responses=True,
 )
 
-locker = Aioredlock([{"host": REDIS_URL, "port": REDIS_PORT}])
+locker = Aioredlock([{
+    "host": REDIS_URL, 
+    "port": REDIS_PORT,
+    "password": REDIS_PASSWOARD,
+}])
 
 class ChatRedisModel(HashModel):
     chat_id: str = Field(index=True, default_factory=shortuuid.uuid)
