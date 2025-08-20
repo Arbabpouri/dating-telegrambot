@@ -176,7 +176,7 @@ async def get_anonymous_message(event: Message) -> None:
                 await event.reply(ANONYMOUS_USER_NOT_FOUND, buttons=TextButtons.START_MENU)
                 return
 
-            chat_id = shortuuid.uuid()
+            chat_id = shortuuid.uuid()[:8]
             saved = await client.send_message(PeerChannel(ANONYMOUS_MEDIAS_CHANNEL), message=event.message)
             await client.send_message(PeerUser(user.user_id), message=YOU_HAVE_NEW_MESSAGE, buttons=InlineButtons.show_anonymouse_message(chat_id))
 
@@ -226,7 +226,7 @@ async def get_anonymous_message_reply(event: Message) -> None:
                 ids=anonymous_message_info.message_id_in_sender_pv
             )
 
-            chat_id = shortuuid.uuid()
+            chat_id = shortuuid.uuid()[:8]
             saved = await client.send_message(PeerChannel(ANONYMOUS_MEDIAS_CHANNEL), message=event.message)
 
             chat_info = AnonymousChatHistory(
