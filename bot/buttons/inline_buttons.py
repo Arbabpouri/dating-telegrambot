@@ -462,7 +462,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def show_followers(number: int, is_end: Optional[bool] = True):
@@ -488,7 +488,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def show_followings(number: int, is_end: Optional[bool] = True):
@@ -514,7 +514,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def show_chat_history(number: int, is_end: Optional[bool] = True):
@@ -540,7 +540,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def show_blocks(number: int, is_end: Optional[bool] = True):
@@ -566,7 +566,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def show_anonymouse_message(chat_id: str):
@@ -743,7 +743,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def select_province_advanced_search(provinces: list[ProvinceModel], selected_provinces: list[str], user_province_id: int):
@@ -815,7 +815,7 @@ class InlineButtons:
         #     )
         # )
                             
-        return buttons
+        return buttons if buttons else None
 
     @staticmethod
     def end_chat(chat_id: str):
