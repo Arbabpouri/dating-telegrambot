@@ -91,7 +91,6 @@ jobs:
           export API_ID="${{ secrets.APP_ID }}"
           export API_HASH="${{ secrets.API_HASH }}"
           export BOT_TOKEN="${{ secrets.BOT_TOKEN }}"
-          export DEFAULT_ADMINS_USER_ID="${{ secrets.DEFAULT_ADMINS_USER_ID }}"
           export CREATOR_USER_ID="${{ secrets.CREATOR_USER_ID }}"
           export MEDIA_CHANNEL="${{ secrets.MEDIA_CHANNEL }}"
           export ANONYMOUS_MEDIAS_CHANNEL="${{ secrets.ANONYMOUS_MEDIAS_CHANNEL }}"
