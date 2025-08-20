@@ -657,7 +657,7 @@ async def user_account_info(event: Message) -> None:
 
                     user.profile_address = BOY_DEFAULT_PROFILE if user.gender == Genders.MALE else GIRL_DEFAULT_PROFILE
                     profile = user.profile_address
-
+                    session.commit()
             
             msg = await client.send_file(
                 event.chat_id, 
