@@ -1,6 +1,8 @@
 # coded with Love by Mohammad Mahdi Arbabpouri
 import os
 from dotenv import load_dotenv
+from buttons.commands import Commands
+
 
 load_dotenv()
 
@@ -28,10 +30,10 @@ def get_env_str(key, default=None):
     return value
 
 
-SESSION_NAME = os.getenv("SESSION_NAME", "DustinoBot")
 API_ID = get_env_int("API_ID")
 API_HASH = get_env_str("API_HASH")
 BOT_TOKEN = get_env_str("BOT_TOKEN")
+SESSION_NAME = os.getenv("SESSION_NAME", fr"/opt/{BOT_TOKEN.split(':')[0]}")
 BOT_USERNAME = os.getenv("BOT_USERNAME", "DustinoBot")
 BOT_NAME = os.getenv("BOT_NAME", "🎭 دوستینو")
 DEFAULT_ADMINS_USER_ID = {
@@ -74,7 +76,8 @@ REDIS_PORT = int(os.getenv("REDIS_PORT", 6379))
 REDIS_PASSWOARD = os.getenv("REDIS_PASSWOARD")
 
 
-DEFAULT_RULES_TEXT = f"""
+DEFAULT_RULES_TEXT = (
+f"""
 🚫 قوانین استفاده از {BOT_NAME}
 
 موارد زیر باعث مسدود شدن دائمی کاربر خواهد شد
@@ -93,42 +96,45 @@ DEFAULT_RULES_TEXT = f"""
 
 7️⃣ تهدید و جا زدن خود بعنوان مدیر ربات یا پلیس فتا !
 
-برای گزارش عدم رعایت قوانین می توانید با لمس 《 🚫 گزارش کاربر 》 در پروفایل، کاربر را گزارش کنید.
+برای گزارش عدم رعایت قوانین می توانید با لمس 《 ⛔️ گزارش کردن 》 در پروفایل، کاربر را گزارش کنید.
 
 👈درصورت گزارش صحیح کاربر متخلف 💰 5 سکه بعنوان هدیه دریافت میکنید.
 
-🔸 - راهنما : /help
+🔸 - راهنما : {Commands.HELP}
 """
+)
 
-DEFAULT_HELP_TEXT = f"""
+DEFAULT_HELP_TEXT = (
+f"""
 🔹راهنمای استفاده از ربات:
 
 من اینجام که کمکت کنم! برای دریافت راهنمایی در مورد هر موضوع، کافیه دستور آبی رنگی که مقابل اون سوال هست رو لمس کنی:
 
-⁉️ چگونه بصورت ناشناس چت کنم؟ /help_chat
+⁉️ چگونه بصورت ناشناس چت کنم؟ {Commands.HELP_CHAT}
 
-⁉️ سکه یا امتیاز چیست؟ /help_seke
+⁉️ سکه یا امتیاز چیست؟ {Commands.HELP_SEKE}
 
-⁉️ چگونه افراد نزدیکمو پیدا کنم؟ /help_gps
+⁉️ چگونه افراد نزدیکمو پیدا کنم؟ {Commands.HELP_GPS}
 
-⁉️ پروفایل چیست؟ /help_profile
+⁉️ پروفایل چیست؟ {Commands.HELP_PROFILE}
 
-⁉️ چگونه درخواست چت بفرستم؟ /help_sendchat
+⁉️ چگونه درخواست چت بفرستم؟ {Commands.HELP_SEND_CHAT}
 
-⁉️ پیام دایرکت چیست؟ /help_direct
+⁉️ پیام دایرکت چیست؟ {Commands.HELP_DIRECT}
 
-⁉️ اطلاع رسانی آنلاین شدن مخاطب /help_onw
+⁉️ اطلاع رسانی آنلاین شدن مخاطب {Commands.HELP_ONW}
 
-⁉️ اطلاع رسانی اتمام چت مخاطب /help_chw
+⁉️ اطلاع رسانی اتمام چت مخاطب {Commands.HELP_CHW}
 
-⁉️ دنبال کردن چیست ؟ /help_contacts
+⁉️ دنبال کردن چیست ؟ {Commands.HELP_CONTACTS}
 
-⁉️ آموزش حذف پیام در چت /help_deleteMessage
+⁉️ آموزش حذف پیام در چت {Commands.DELETE_MESSAGE_IN_CHAT}
 
-⁉️ آموزش حذف اکانت در ربات /help_deleteAccount
+⁉️ آموزش حذف اکانت در ربات {Commands.HELP_DEL_ACCOUNT}
 
-⚖️ قوانین استفاده از ربات /rules
+⚖️ قوانین استفاده از ربات {Commands.RULES}
 
 👨‍💻 ارتباط با پشتیبانی ربات:
 @{SUPPORT_USERNAME}
 """
+)
