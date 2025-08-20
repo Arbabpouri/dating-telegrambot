@@ -1,4 +1,5 @@
 # region imports
+import shortuuid
 import asyncio
 from datetime import datetime
 from telethon.events import CallbackQuery, StopPropagation
@@ -88,7 +89,8 @@ async def check_user(event: Message | CallbackQuery.Event, invited_by_user_id: i
                 
             if not user:
                 user = UserModel(
-                    user_id=int(event.sender_id), 
+                    user_id=int(event.sender_id),
+                    username=shortuuid.uuid()[:8],
                     invited_by=invited_by_user_id.user_id if invited_by_user_id else None, 
                     referral_active=False if invited_by_user_id != None else None, 
                 )
