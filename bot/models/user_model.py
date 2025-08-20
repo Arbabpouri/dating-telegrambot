@@ -1,10 +1,9 @@
 # region imports
 import shortuuid
 from datetime import datetime
-from enum import IntEnum, Enum as EnumClass
+from enum import IntEnum
 from sqlalchemy.orm import Mapped, relationship, mapped_column, backref
-from sqlalchemy import ForeignKey, Integer, Enum, DateTime, UUID, or_, BigInteger
-import uuid
+from sqlalchemy import ForeignKey, Integer, DateTime, or_, BigInteger
 from typing import List
 from settings.database import Base
 from settings.config import DEFAULT_ENTRY_PRIZE
@@ -82,7 +81,7 @@ class UserModel(Base):
     username: Mapped[str] = mapped_column(nullable=False, default=shortuuid.uuid)
 
 
-    anonymous_code: Mapped[str] = mapped_column(default=shortuuid.uuid(), nullable=False)
+    anonymous_code: Mapped[str] = mapped_column(default=shortuuid.uuid, nullable=False)
     sended_anoneymous_messages: Mapped[List["AnonymousChatHistory"]] = relationship(
         "AnonymousChatHistory",
         foreign_keys="[AnonymousChatHistory.from_user_id]",
