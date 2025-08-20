@@ -456,11 +456,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_LIKERS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_LIKERS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -482,11 +482,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWERS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWERS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -508,11 +508,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWINGS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWINGS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -534,11 +534,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_CHAT_HISTORY, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_CHAT_HISTORY, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -560,11 +560,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_BLOCKS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_BLOCKS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -737,11 +737,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_BLOCKS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_BLOCKS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
@@ -809,11 +809,11 @@ class InlineButtons:
         if back_next_buttons:
             buttons.append(back_next_buttons)
         
-        buttons.append(
-            (
-                Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWINGS, same_peer=True),
-            )
-        )
+        # buttons.append(
+        #     (
+        #         Button.switch_inline(text=InlineButtonString.SHOW_BOX, query=InlineQuery.SHOW_FOLLOWINGS, same_peer=True),
+        #     )
+        # )
                             
         return buttons
 
