@@ -1485,15 +1485,24 @@ async def search_user_with_username(event: Message) -> None:
                         profile = BOY_DEFAULT_PROFILE if user.gender == Genders.MALE else GIRL_DEFAULT_PROFILE
                         user.profile_address = profile
                         session.commit()
+
+                    await client.send_message(
+                        event.chat_id,
+                        message=profile,
+                        caption=show_user(user=user, user_self=me, is_chating=is_chating),
+                        buttons=InlineButtons.show_user(user, me, is_chating)
+                    )
                 except: 
                     pass
+            
+            else:
 
-            await client.send_file(
-                event.chat_id,
-                file=profile,
-                caption=show_user(user=user, user_self=me, is_chating=is_chating),
-                buttons=InlineButtons.show_user(user, me, is_chating)
-            )
+                await client.send_file(
+                    event.chat_id,
+                    file=profile,
+                    caption=show_user(user=user, user_self=me, is_chating=is_chating),
+                    buttons=InlineButtons.show_user(user, me, is_chating)
+                )
 
     except Exception as e:
         print(e)
