@@ -1,5 +1,5 @@
 # region imports
-
+from hashids import Hashids
 from telethon.events import CallbackQuery, NewMessage, StopPropagation
 from buttons.text_buttons import TextButtons, TextButtonsString
 from buttons.url_buttons import UrlButtons
@@ -7,7 +7,6 @@ from buttons.commands import Commands
 from functions.filters_functions import filter_user_move
 from settings.strings import (
     CONTACT_US,
-    SOON,
     buy_balance,
     referral_reply, 
     referral_banner, 
@@ -67,7 +66,8 @@ async def referral(event: CallbackQuery.Event) -> None:
         with SessionLocal() as session:
             configs = session.query(ConfigsModel).first()
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            message = await client.send_file(entity=event.chat_id, file=REFERRAL_IMAGE_ADDRESS, caption=referral_banner(event.sender_id, configs))
+            hashid = Hashids()
+            message = await client.send_file(entity=event.chat_id, file=REFERRAL_IMAGE_ADDRESS, caption=referral_banner(hashid.encode(event.sender_id), configs))
             await client.send_message(entity=event.chat_id, message=referral_reply(user, configs), buttons=TextButtons.START_MENU, reply_to=message)
     except Exception as e:
         print(e)
