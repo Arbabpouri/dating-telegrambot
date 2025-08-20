@@ -2,8 +2,9 @@ from datetime import datetime
 from telethon import Button
 from enum import IntEnum, unique
 from typing import Optional
-from settings.database import SessionLocal, ChannelModel, UserModel, LikeModel, FollowModel, BlockListModel, Genders, ProvinceModel
+# from settings.config import AGE_MIN, AGE_MAX
 from settings.config import AGE_MIN, AGE_MAX
+from settings.database import SessionLocal, ChannelModel, UserModel, LikeModel, FollowModel, BlockListModel, Genders, ProvinceModel
 
 # region information
 
