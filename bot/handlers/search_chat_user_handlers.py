@@ -1451,13 +1451,13 @@ async def premium_users_search(event: Message) -> None:
 
 
 # NewMessage handler, users search
-@client.on(event=NewMessage(pattern=fr"\{Commands.USER}_[A-Za-z0-9]*", func=filters.filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.USER}_([A-Za-z0-9]*)", func=filters.filter_user_move))
 async def search_user_with_username(event: Message) -> None:
     
     try:
         
-        username = str(event.message.message).split("_")[-1]
-
+        username = event.message.message.split('_')[-1].strip()
+        
         with SessionLocal() as session:
 
             user = session.query(UserModel).filter_by(username=username).first()
@@ -1751,12 +1751,12 @@ async def users_chat_manage(event: Message) -> None:
 
 
 # NewMessage handler, delete chat_history
-@client.on(event=NewMessage(pattern=fr"^{Commands.DELETE_CHAT_HISTORY}_.*", func=filters.filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.DELETE_CHAT_HISTORY}_(.+)$", func=filters.filter_user_move))
 async def delete_user_chat_history(event: Message) -> None:
     
     try:
 
-        chat_id = str(event.message.message).replace(f'{Commands.DELETE_CHAT_HISTORY}_', '')
+        chat_id = event.message.message.split('_')[-1].strip()
 
         user_messages = await chat_managment.get_message(chat_id=chat_id, user_sender=event.sender_id, delete_finded_messages=True)
 
