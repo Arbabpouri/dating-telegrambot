@@ -9,7 +9,6 @@ from models.channel_model import ChannelModel
 from models.config_model import ConfigsModel
 from models.user_model import UserModel, Genders
 from settings.config import (
-    BOT_USERNAME, 
     SUPPORT_USERNAME, 
     BOT_NAME,
     NAME_LEN_CHAR, 
@@ -20,6 +19,7 @@ from settings.config import (
     ACC_CHAT_REQUSET_TIME_LIMIT,
     DIRECT_CHAR_MAX,
 )
+from settings.client import BOT_USERNAME
 from buttons.commands import Commands
 from buttons.inline_buttons import InlineButtonString
 from buttons.text_buttons import TextButtonsString
