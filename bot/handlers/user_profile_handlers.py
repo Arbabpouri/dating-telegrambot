@@ -698,7 +698,7 @@ async def user_account_info(event: Message) -> None:
         raise StopPropagation
 
 
-@client.on(event=NewMessage(incoming=True, pattern=Commands.SILENT, func=filters.filter_user_move))
+@client.on(event=NewMessage(incoming=True, pattern=fr"(?i)^{Commands.SILENT}$", func=filters.filter_user_move))
 async def show_silents_plans(event: Message) -> None:
     
     try:
