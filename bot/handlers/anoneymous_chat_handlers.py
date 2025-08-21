@@ -145,7 +145,7 @@ async def get_anonymouse_link(event: Message) -> None:
 
 
 # NewMessage handler, back to start menu panel
-@client.on(event=NewMessage(incoming=True, pattern=Commands.INSTAGRAM_ANONYMOUS_LINK, func=filters.filter_user_move))
+@client.on(event=NewMessage(incoming=True, pattern=fr"(?i)^{Commands.INSTAGRAM_ANONYMOUS_LINK}$", func=filters.filter_user_move))
 async def get_anonymouse_link_for_instagram(event: Message) -> None:
     
     try:
