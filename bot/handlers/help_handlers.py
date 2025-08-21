@@ -27,7 +27,7 @@ from settings.database import SessionLocal, ConfigsModel
 # region NewMessage Handlers
 
 # NewMessage handler, Help menu panel
-@client.on(event=NewMessage(pattern=fr"({TextButtonsString.HELP})|(\{Commands.HELP}$)", func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^({TextButtonsString.HELP}|{Commands.HELP})$", func=filter_user_move))
 async def help(event: CallbackQuery.Event) -> None:
     
     try:
@@ -43,7 +43,7 @@ async def help(event: CallbackQuery.Event) -> None:
 
 
 # NewMessage handler, HELP_SEND_CHAT
-@client.on(event=NewMessage(pattern=Commands.HELP_SEND_CHAT, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_SEND_CHAT}$", func=filter_user_move))
 async def help_send_caht(event: CallbackQuery.Event) -> None:
     
     try:
@@ -55,7 +55,7 @@ async def help_send_caht(event: CallbackQuery.Event) -> None:
 
 
 # NewMessage handler, HELP_CHAT
-@client.on(event=NewMessage(pattern=Commands.HELP_CHAT, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_CHAT}$", func=filter_user_move))
 async def help_chat(event: CallbackQuery.Event) -> None:
     
     try:
@@ -67,7 +67,7 @@ async def help_chat(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_CHW
-@client.on(event=NewMessage(pattern=Commands.HELP_CHW, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_CHW}$", func=filter_user_move))
 async def help_chw(event: CallbackQuery.Event) -> None:
     
     try:
@@ -79,7 +79,7 @@ async def help_chw(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_CONTACTS
-@client.on(event=NewMessage(pattern=Commands.HELP_CONTACTS, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_CONTACTS}$", func=filter_user_move))
 async def help_contacts(event: CallbackQuery.Event) -> None:
     
     try:
@@ -91,7 +91,7 @@ async def help_contacts(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_DEL_ACCOUNT
-@client.on(event=NewMessage(pattern=Commands.HELP_DEL_ACCOUNT, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_DEL_ACCOUNT}$", func=filter_user_move))
 async def help_del_account(event: CallbackQuery.Event) -> None:
     
     try:
@@ -103,7 +103,7 @@ async def help_del_account(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_DEL_MESSAGE
-@client.on(event=NewMessage(pattern=Commands.HELP_DEL_MESSAGE, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_DEL_MESSAGE}$", func=filter_user_move))
 async def help_del_message(event: CallbackQuery.Event) -> None:
     
     try:
@@ -115,7 +115,7 @@ async def help_del_message(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_DIRECT
-@client.on(event=NewMessage(pattern=Commands.HELP_DIRECT, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_DIRECT}$", func=filter_user_move))
 async def help_direct(event: CallbackQuery.Event) -> None:
     
     try:
@@ -127,7 +127,7 @@ async def help_direct(event: CallbackQuery.Event) -> None:
 
 
 # NewMessage handler, HELP_SEKE
-@client.on(event=NewMessage(pattern=Commands.HELP_SEKE, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_SEKE}$", func=filter_user_move))
 async def help_seke(event: CallbackQuery.Event) -> None:
     
     try:
@@ -139,7 +139,7 @@ async def help_seke(event: CallbackQuery.Event) -> None:
     
 
 # NewMessage handler, HELP_GPS
-@client.on(event=NewMessage(pattern=Commands.HELP_GPS, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_GPS}$", func=filter_user_move))
 async def help_gps(event: CallbackQuery.Event) -> None:
     
     try:
@@ -151,7 +151,7 @@ async def help_gps(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_ONW
-@client.on(event=NewMessage(pattern=Commands.HELP_ONW, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_ONW}$", func=filter_user_move))
 async def help_onw(event: CallbackQuery.Event) -> None:
     
     try:
@@ -163,7 +163,7 @@ async def help_onw(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, HELP_PROFILE
-@client.on(event=NewMessage(pattern=Commands.HELP_PROFILE, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.HELP_PROFILE}$", func=filter_user_move))
 async def help_profile(event: CallbackQuery.Event) -> None:
     
     try:
