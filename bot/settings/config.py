@@ -34,7 +34,6 @@ API_ID = get_env_int("API_ID")
 API_HASH = get_env_str("API_HASH")
 BOT_TOKEN = get_env_str("BOT_TOKEN")
 SESSION_NAME = os.getenv("SESSION_NAME", fr"/opt/{BOT_TOKEN.split(':')[0]}")
-BOT_USERNAME = os.getenv("BOT_USERNAME", "DustinoBot")
 BOT_NAME = os.getenv("BOT_NAME", "🎭 دوستینو")
 DEFAULT_ADMINS_USER_ID = {
     int(admin_id)
