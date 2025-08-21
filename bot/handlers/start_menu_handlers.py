@@ -21,7 +21,7 @@ from settings.database import SessionLocal, UserModel, ConfigsModel
 # region NewMessage Handlers
 
 # NewMessage handler, back to start menu panel
-@client.on(event=NewMessage(pattern=Commands.RULES, func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.RULES}$", func=filter_user_move))
 async def rules(event: CallbackQuery.Event) -> None:
     
     try:
@@ -58,7 +58,7 @@ async def deposit(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, back to start menu panel
-@client.on(event=NewMessage(pattern=fr"({TextButtonsString.REFERRAL})|{Commands.REFERRAL}", func=filter_user_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^({TextButtonsString.REFERRAL}|{Commands.REFERRAL})$", func=filter_user_move))
 async def referral(event: CallbackQuery.Event) -> None:
     
     try:
