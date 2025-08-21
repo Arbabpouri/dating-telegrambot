@@ -2,7 +2,6 @@ from datetime import datetime
 from telethon import Button
 from enum import IntEnum, unique
 from typing import Optional
-# from settings.config import AGE_MIN, AGE_MAX
 from settings.config import AGE_MIN, AGE_MAX
 from settings.database import SessionLocal, ChannelModel, UserModel, LikeModel, FollowModel, BlockListModel, Genders, ProvinceModel
 
@@ -641,9 +640,9 @@ class InlineButtons:
                         Button.inline(text=InlineButtonString.REPORT_USER, data=InlineButtonsData.report_user(user.username)),
                         Button.inline(text=block_text, data=block_data),
                     ],
-                    [
-                        Button.inline(text=InlineButtonString.SEND_GIFT, data=InlineButtonsData.send_gift(block_data)),
-                    ],
+                    # [
+                    #     Button.inline(text=InlineButtonString.SEND_GIFT, data=InlineButtonsData.send_gift(block_data)),
+                    # ],
                 ]
             )
             
