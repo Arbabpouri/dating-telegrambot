@@ -221,14 +221,17 @@ async def check_user_text(event: Message) -> None:
     text = str(event.message.message)
     message_to_user = None
 
-    if text.startswith(f"{Commands.START} "):
+    if text.lower().startswith(f"{Commands.START.lower()} "):
         
         start_code = text.split(" ")[-1]
         
         with SessionLocal() as session:
             message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
 
-            if not message_to_user:
+            if message_to_user and message_to_user.user_id == event.sender_id:
+                message_to_user = None
+
+            elif not message_to_user:
                 hashid = Hashids()
                 invited_by = int(hashid.decode(start_code)[0]) if start_code and int(hashid.decode(start_code)[0]) != event.sender_id else None
 
@@ -242,7 +245,7 @@ async def check_user_text(event: Message) -> None:
         await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
         raise StopPropagation
     
-    elif text.startswith(Commands.START):
+    elif text.lower().startswith(Commands.START.lower()):
         delete_step(event.sender_id)
         await event.respond(START_MENU, buttons=TextButtons.START_MENU)
         raise StopPropagation
