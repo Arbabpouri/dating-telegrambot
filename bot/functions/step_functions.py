@@ -174,6 +174,7 @@ class ChatManagment:
             room = ChatRedisModel(
                 chat_id=shortuuid.uuid()[:8],
                 user_one=user_one.user_id,
+                user_one_age=user_one.age,
                 user_one_gender=user_one.gender,
                 user_two=user_two.user_id,
                 room_for_gender=user_two.gender,
