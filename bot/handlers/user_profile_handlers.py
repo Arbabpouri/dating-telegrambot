@@ -197,13 +197,13 @@ async def edit_username_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.GET_USERNAME)
+        await set_step(event.sender_id, Parts.GET_USERNAME)
         await event.delete()
         await event.respond(GET_USERNAME, buttons=TextButtons.CANCEL_USER)
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -214,13 +214,13 @@ async def change_name_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.CHANGE_NAME)
+        await set_step(event.sender_id, Parts.CHANGE_NAME)
         await event.delete()
         await event.respond(SEND_NAME, buttons=TextButtons.CANCEL_USER)
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -231,13 +231,13 @@ async def change_profile_image_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.CHANGE_PROFILE_IMAGE)
+        await set_step(event.sender_id, Parts.CHANGE_PROFILE_IMAGE)
         await event.delete()
         await event.respond(SEND_PROFILE_IMAGE, buttons=TextButtons.CANCEL_USER)
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -248,13 +248,13 @@ async def change_age_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.CHANGE_AGE)
+        await set_step(event.sender_id, Parts.CHANGE_AGE)
         await event.delete()
         await event.respond(SEND_AGE, buttons=TextButtons.ages())
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -269,13 +269,13 @@ async def change_city_set_step(event: CallbackQuery.Event) -> None:
             provinces = session.query(ProvinceModel).all()
             if not provinces:
                 return
-            set_step(event.sender_id, Parts.CHANGE_PROVINCE)
+            await set_step(event.sender_id, Parts.CHANGE_PROVINCE)
             await event.delete()
             await event.respond(SEND_PROVINCE, buttons=TextButtons.provinces_or_citys_items(provinces))
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -286,13 +286,13 @@ async def change_gender_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.CHANGE_GENDER)
+        await set_step(event.sender_id, Parts.CHANGE_GENDER)
         await event.delete()
         await event.respond(SEND_GENDER, buttons=TextButtons.GENDERS)
     
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         
     finally:
         raise StopPropagation
@@ -324,7 +324,7 @@ async def show_likers(event: CallbackQuery.Event) -> None:
 
             await event.delete()
             await event.respond(
-                show_users(user, likers, ShowUserTypes.LIKERS), 
+                await show_users(user, likers, ShowUserTypes.LIKERS), 
                 buttons=InlineButtons.show_likers(number, is_end=True if len(likers) <= end else False)
             )
     
@@ -376,7 +376,7 @@ async def show_followers(event: CallbackQuery.Event) -> None:
 
             await event.delete()
             await event.respond(
-                show_users(user, followers, ShowUserTypes.FOLLOWERS), 
+                await show_users(user, followers, ShowUserTypes.FOLLOWERS), 
                 buttons=InlineButtons.show_likers(number, is_end=True if len(followers) <= end else False)
             )
     
@@ -413,7 +413,7 @@ async def show_followings(event: CallbackQuery.Event) -> None:
 
             await event.delete()
             await event.respond(
-                show_users(user, followings, ShowUserTypes.FOLLOWINGS), 
+                await show_users(user, followings, ShowUserTypes.FOLLOWINGS), 
                 buttons=InlineButtons.show_likers(number, is_end=True if len(followings) <= end else False)
             )
     
@@ -450,7 +450,7 @@ async def get_gps_set_step(event: CallbackQuery.Event) -> None:
     
     try:
         
-        set_step(event.sender_id, Parts.CHANGE_GPS)
+        await set_step(event.sender_id, Parts.CHANGE_GPS)
         await event.delete()
         await event.respond(SEND_GPS, buttons=TextButtons.GET_GPS, link_preview=False)
     
@@ -557,7 +557,7 @@ async def show_recent_conversations(event: CallbackQuery.Event) -> None:
 
             await event.delete()
             await event.respond(
-                show_users(user, users, ShowUserTypes.CHAT_HISTORY),
+                await show_users(user, users, ShowUserTypes.CHAT_HISTORY),
                 buttons=InlineButtons.show_chat_history(number, is_end=True if users_num <= end else False)
             )
     
@@ -578,12 +578,12 @@ async def complete_my_profile(event: CallbackQuery.Event) -> None:
 
             if user.profile_address in (GIRL_DEFAULT_PROFILE, BOY_DEFAULT_PROFILE):
                 
-                set_step(event.sender_id, Parts.CHANGE_PROFILE_IMAGE)
+                await set_step(event.sender_id, Parts.CHANGE_PROFILE_IMAGE)
                 await event.delete()
                 await event.respond(SEND_PROFILE_IMAGE, buttons=TextButtons.CANCEL_USER)
 
             elif user.gps_x == user.city.gps_x and user.city.gps_y:
-                set_step(event.sender_id, Parts.CHANGE_GPS)
+                await set_step(event.sender_id, Parts.CHANGE_GPS)
                 await event.delete()
                 await event.respond(SEND_GPS, buttons=TextButtons.GET_GPS, link_preview=False)
 
@@ -625,7 +625,7 @@ async def show_blocks(event: CallbackQuery.Event) -> None:
 
             await event.delete()
             await event.respond(
-                show_users(user, users),
+                await show_users(user, users),
                 buttons=InlineButtons.show_blocks(number, is_end=True if users_num <= end else False)
             )
     
@@ -734,7 +734,7 @@ async def change_name(event: Message) -> None:
             user.name = name
             session.commit()
             
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
 
             await event.reply(NAME_CHANGED, buttons=TextButtons.START_MENU)
             await user_account_info(event)
@@ -770,7 +770,7 @@ async def change_age(event: Message) -> None:
             user.age = age
             session.commit()
 
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
             
             await event.reply(AGE_CHANGED, buttons=TextButtons.START_MENU)
             await user_account_info(event)
@@ -801,7 +801,7 @@ async def change_gender(event: Message) -> None:
             user.gender = Genders.MALE if is_boy else Genders.FEMALE
             session.commit()
 
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
             
             await event.reply(GENDER_CHANGED, buttons=TextButtons.START_MENU)
             await user_account_info(event)
@@ -832,7 +832,7 @@ async def change_profile_image(event: Message) -> None:
             user.profile_address = f"{MEDIA_CHANNEL}/{saved_profile.id}"
             session.commit()
 
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
 
             await event.reply(PROFILE_IMAGE_CHANGED, buttons=TextButtons.START_MENU)
 
@@ -851,7 +851,7 @@ async def change_profile_image(event: Message) -> None:
 
     except Exception as e:
         print(e)
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         await event.reply(ERROR, buttons=Button.clear())
         await user_account_info(event)
         
@@ -877,7 +877,7 @@ async def change_province(event: Message) -> None:
                 await event.reply(PROVINCE_NOT_FOUND, buttons=TextButtons.provinces_or_citys_items(provinces))
                 return
                     
-            set_step(event.sender_id, Parts.CHANGE_CITY, provice_id=province.id)
+            await set_step(event.sender_id, Parts.CHANGE_CITY, provice_id=province.id)
 
             await event.respond(PROVINCE_CHANGED, buttons=TextButtons.provinces_or_citys_items(province.citys))
             
@@ -895,7 +895,7 @@ async def change_city(event: Message) -> None:
     try:
         
         city_name = str(event.message.message)
-        user_step = get_user_step(event.sender_id)
+        user_step = await get_user_step(event.sender_id)
 
         with SessionLocal() as session:
             
@@ -905,7 +905,7 @@ async def change_city(event: Message) -> None:
             province = session.query(ProvinceModel).filter_by(id=user_step.provice_id).first()
 
             if not province:
-                delete_step(event.sender_id)
+                await delete_step(event.sender_id)
                 await event.reply(ERROR, buttons=Button.clear())
                 await user_account_info(event)
                 return
@@ -926,7 +926,7 @@ async def change_city(event: Message) -> None:
             user.city = city
             session.commit()
 
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
             
             await event.reply(CITY_CHANGED, buttons=TextButtons.START_MENU)
             await user_account_info(event)
@@ -962,7 +962,7 @@ async def change_username(event: Message) -> None:
             user.username = username
             session.commit()
             
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
 
             await event.reply(USERNAME_CHANGED, buttons=TextButtons.START_MENU)
             await user_account_info(event)
@@ -1003,7 +1003,7 @@ async def change_location(event: Message) -> None:
 
             session.commit()
             
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
 
             await event.reply(GPS_CHANGED, buttons=TextButtons.START_MENU)
             

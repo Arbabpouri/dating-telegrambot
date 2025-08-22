@@ -114,7 +114,7 @@ async def reply_anonymous_message(event: CallbackQuery.Event) -> None:
                 reply_to=message.reply_to_msg_id
             )
 
-            set_step(event.sender_id, Parts.GET_ANONYMOUS_MESSAGE_REPLY, anonymous_code=chat_id)
+            await set_step(event.sender_id, Parts.GET_ANONYMOUS_MESSAGE_REPLY, anonymous_code=chat_id)
 
     except Exception as e:
         print(e)
@@ -165,7 +165,7 @@ async def get_anonymous_message(event: Message) -> None:
     
     try:
         
-        user_step = get_user_step(event.sender_id)
+        user_step = await get_user_step(event.sender_id)
 
         with SessionLocal() as session:
 
@@ -201,7 +201,7 @@ async def get_anonymous_message(event: Message) -> None:
         await event.reply(ERROR, buttons=TextButtons.START_MENU)
     
     finally:
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         raise StopPropagation
 
 
@@ -211,7 +211,7 @@ async def get_anonymous_message_reply(event: Message) -> None:
     
     try:
         
-        user_step = get_user_step(event.sender_id)
+        user_step = await get_user_step(event.sender_id)
 
         with SessionLocal() as session:
 
@@ -257,7 +257,7 @@ async def get_anonymous_message_reply(event: Message) -> None:
         await event.reply(ERROR, buttons=TextButtons.START_MENU)
     
     finally:
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         raise StopPropagation
 
 

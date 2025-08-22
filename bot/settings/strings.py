@@ -214,7 +214,7 @@ def complete_profile(profile: bool, gps: bool) -> str:
         f"پروفایل خود را تکمیل کنید👇 و {PROFILE_COMPLETE_BONUS} سکه دریافت کنید .\n\n"
     )    
 
-def show_users(user_self: UserModel, users: Iterable[UserModel], show_users_type: str) -> str:
+async def show_users(user_self: UserModel, users: Iterable[UserModel], show_users_type: str) -> str:
     
     text = show_users_type
     gps_user_self = (user_self.gps_x, user_self.gps_y) if (user_self.gps_x and user_self.gps_y) else (user_self.city.gps_x, user_self.city.gps_y)
@@ -230,7 +230,7 @@ def show_users(user_self: UserModel, users: Iterable[UserModel], show_users_type
         time_text = None
         time_str = None
 
-        user_step = get_user_step(user.user_id)
+        user_step = await get_user_step(user.user_id)
 
         if user_step and user_step.step == Parts.CHAT:
             time_str = "هم اکنون 👀 آنلایـــن <code>(💬 درحال چت...)</code>"

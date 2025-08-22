@@ -25,7 +25,7 @@ async def cancel_user_inline(event: CallbackQuery.Event) -> None:
         await event.reply(ERROR, buttons=TextButtons.START_MENU)
     
     finally:
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         raise StopPropagation
     
     
@@ -40,7 +40,7 @@ async def cancel_admin_inline(event: CallbackQuery.Event) -> None:
         await event.edit(ERROR, buttons=InlineButtons.ADMIN_PANEL)
     
     finally:
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         raise StopPropagation
 
 
@@ -57,7 +57,7 @@ async def cancel_user_text(event: Message) -> None:
         await event.reply(CANCELED, buttons=TextButtons.START_MENU)
     
     finally:
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         raise StopPropagation
 
 # endregion

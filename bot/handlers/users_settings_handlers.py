@@ -32,7 +32,7 @@ async def ban_user_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.BAN_USER)
+        await set_step(user_id=event.sender_id, step=Parts.BAN_USER)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -45,7 +45,7 @@ async def unban_user_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.UNBAN_USER)
+        await set_step(user_id=event.sender_id, step=Parts.UNBAN_USER)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -58,7 +58,7 @@ async def show_user_info_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.SHOW_USER_INFO)
+        await set_step(user_id=event.sender_id, step=Parts.SHOW_USER_INFO)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -84,7 +84,7 @@ async def ban_user_from_bot(event: Message) -> None:
                 user.is_ban = True
                 session.commit()
                 await event.reply(UPDATED, buttons=InlineButtons.USER_SETTING)
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
             
             else:
                 await event.reply(USER_NOT_EXIST, buttons=InlineButtons.CANCEL_ADMIN)
@@ -108,7 +108,7 @@ async def unban_user_from_bot(event: Message) -> None:
                 user.is_ban = False
                 session.commit()
                 await event.reply(UPDATED, buttons=InlineButtons.USER_SETTING)
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
             
             else:
                 await event.reply(USER_NOT_EXIST, buttons=InlineButtons.CANCEL_ADMIN)
@@ -131,7 +131,7 @@ async def get_user_info(event: Message) -> None:
             if user:
                 
                 await client.send_file(event.sender_id, file=user.profile_address, caption=user_informations(user), buttons=InlineButtons.USER_SETTING)
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
             
             else:
                 await event.reply(USER_NOT_EXIST, buttons=InlineButtons.CANCEL_ADMIN)

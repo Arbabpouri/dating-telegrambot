@@ -39,7 +39,7 @@ async def change_entry_prize_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.CHANGE_ENTERY_PRIZE)
+        await set_step(user_id=event.sender_id, step=Parts.CHANGE_ENTERY_PRIZE)
         await event.edit(ENTER_NUMBER, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -52,7 +52,7 @@ async def remove_config_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.CHANGE_REFERRAL_BONUS)
+        await set_step(user_id=event.sender_id, step=Parts.CHANGE_REFERRAL_BONUS)
         await event.edit(ENTER_NUMBER, buttons=InlineButtons.CANCEL_ADMIN)
         
     finally:
@@ -65,7 +65,7 @@ async def change_rule_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.CHANGE_RULES_TEXT)
+        await set_step(user_id=event.sender_id, step=Parts.CHANGE_RULES_TEXT)
         await event.edit(ENTER_TEXT, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -78,7 +78,7 @@ async def change_rule_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.CHANGE_HELP_TEXT)
+        await set_step(user_id=event.sender_id, step=Parts.CHANGE_HELP_TEXT)
         await event.edit(ENTER_TEXT, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -91,7 +91,7 @@ async def change_rule_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.CHANGE_SUPPORT_CHANNEL)
+        await set_step(user_id=event.sender_id, step=Parts.CHANGE_SUPPORT_CHANNEL)
         await event.edit(ENTER_URL, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -120,7 +120,7 @@ async def set_rule(event: Message) -> None:
         
     finally:
         
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         raise StopPropagation
     
     
@@ -142,7 +142,7 @@ async def set_help(event: Message) -> None:
         
     finally:
         
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         raise StopPropagation
     
     
@@ -163,7 +163,7 @@ async def set_support_channel(event: Message) -> None:
         
     finally:
         
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         raise StopPropagation
     
     
@@ -185,7 +185,7 @@ async def set_referral_bonus(event: Message) -> None:
         
     finally:
         
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         raise StopPropagation
     
     
@@ -207,7 +207,7 @@ async def set_entry_prize(event: Message) -> None:
         
     finally:
         
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         raise StopPropagation
 
 # endregion

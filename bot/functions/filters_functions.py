@@ -18,17 +18,17 @@ async def user_is_admin(user_id: int) -> bool:
 # region rules
 
 async def filter_user_move(event) -> bool:
-    return event.is_private and not get_user_step(event.sender_id)
+    return event.is_private and not await get_user_step(event.sender_id)
 
 async def filter_admin_move(event) -> bool:
     return (
         event.is_private and
         await user_is_admin(user_id=event.sender_id) and 
-        not get_user_step(event.sender_id)
+        not await get_user_step(event.sender_id)
     )
 
 async def filter_add_admin(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         user_step and
         user_step.step == Parts.ADD_ADMIN and 
@@ -36,7 +36,7 @@ async def filter_add_admin(event) -> bool:
     )
     
 async def filter_del_admin(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.DELETE_ADMIN and 
@@ -44,7 +44,7 @@ async def filter_del_admin(event) -> bool:
     )
 
 async def filter_set_rule(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.CHANGE_RULES_TEXT and 
@@ -52,7 +52,7 @@ async def filter_set_rule(event) -> bool:
     )
 
 async def filter_set_help(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.CHANGE_HELP_TEXT and 
@@ -60,7 +60,7 @@ async def filter_set_help(event) -> bool:
     )
     
 async def filter_set_support_channel(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.CHANGE_SUPPORT_CHANNEL and 
@@ -68,7 +68,7 @@ async def filter_set_support_channel(event) -> bool:
     )
     
 async def filter_set_referral_bonus(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.CHANGE_REFERRAL_BONUS and 
@@ -76,7 +76,7 @@ async def filter_set_referral_bonus(event) -> bool:
     )
     
 async def filter_set_entry_prize(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.CHANGE_ENTERY_PRIZE and 
@@ -84,7 +84,7 @@ async def filter_set_entry_prize(event) -> bool:
     )
     
 async def filter_add_channel(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.ADD_CHANNEL and 
@@ -98,7 +98,7 @@ async def filter_delete_channel(event) -> bool:
     )
 
 async def filter_get_message_send_users(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.SEND_TO_USERS and 
@@ -106,7 +106,7 @@ async def filter_get_message_send_users(event) -> bool:
     )
 
 async def filter_get_user_send(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.SEND_TO_USER and 
@@ -114,7 +114,7 @@ async def filter_get_user_send(event) -> bool:
     )
     
 async def filter_get_message_send_user(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.GET_MESSAGE_SEND_TO_USER and 
@@ -122,7 +122,7 @@ async def filter_get_message_send_user(event) -> bool:
     )
 
 async def filter_ban_user(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.BAN_USER and 
@@ -130,7 +130,7 @@ async def filter_ban_user(event) -> bool:
     )
 
 async def filter_unban_user(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.UNBAN_USER and 
@@ -138,7 +138,7 @@ async def filter_unban_user(event) -> bool:
     )
     
 async def filter_user_info(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return bool(
         user_step and
         user_step.step == Parts.SHOW_USER_INFO and 
@@ -146,7 +146,7 @@ async def filter_user_info(event) -> bool:
     )
 
 async def filter_get_gender(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -154,7 +154,7 @@ async def filter_get_gender(event) -> bool:
     )
 
 async def filter_get_age(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -162,7 +162,7 @@ async def filter_get_age(event) -> bool:
     )
 
 async def filter_get_province(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -170,7 +170,7 @@ async def filter_get_province(event) -> bool:
     )
 
 async def filter_get_city(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -178,7 +178,7 @@ async def filter_get_city(event) -> bool:
     )
 
 async def filter_get_name(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -222,7 +222,7 @@ async def filter_show_blocks(event) -> bool:
     )
 
 async def filter_change_name(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -230,7 +230,7 @@ async def filter_change_name(event) -> bool:
     )
 
 async def filter_change_age(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -238,7 +238,7 @@ async def filter_change_age(event) -> bool:
     )
 
 async def filter_change_profile_image(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -246,7 +246,7 @@ async def filter_change_profile_image(event) -> bool:
     )
 
 async def filter_change_gender(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -254,7 +254,7 @@ async def filter_change_gender(event) -> bool:
     )
 
 async def filter_change_username(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -262,7 +262,7 @@ async def filter_change_username(event) -> bool:
     )
 
 async def filter_change_province(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -270,7 +270,7 @@ async def filter_change_province(event) -> bool:
     )
 
 async def filter_change_city(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -278,7 +278,7 @@ async def filter_change_city(event) -> bool:
     )
 
 async def filter_change_gps(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -286,7 +286,7 @@ async def filter_change_gps(event) -> bool:
     )
 
 async def filter_send_anoneymouse_message(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -294,7 +294,7 @@ async def filter_send_anoneymouse_message(event) -> bool:
     )
 
 async def filter_send_anoneymouse_message_reply(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -398,7 +398,7 @@ async def filter_reject_send_chat_request_to_user(event) -> bool:
     )
 
 async def filter_get_message_send_direct(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -464,7 +464,7 @@ async def filter_search_chat(event) -> bool:
     )
 
 async def filter_chat(event) -> bool:
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -473,7 +473,7 @@ async def filter_chat(event) -> bool:
 
 async def filter_acc_end_chat(event) -> bool:
 
-    user_step = get_user_step(event.sender_id)
+    user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
         user_step and
@@ -485,7 +485,7 @@ async def filter_reaction_in_chat(event) -> bool:
 
     try:
     
-        user_step = get_user_step(event.actor.user_id)
+        user_step = await get_user_step(event.actor.user_id)
         return (
             user_step and
             user_step.step == Parts.CHAT

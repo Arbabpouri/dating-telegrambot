@@ -46,7 +46,7 @@ async def add_channel_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.ADD_CHANNEL)
+        await set_step(user_id=event.sender_id, step=Parts.ADD_CHANNEL)
         await event.edit(ADD_CHANNEL, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -114,7 +114,7 @@ async def new_channel(event: Message) -> None:
                 session.add(channel_add)
                 session.commit()
                 
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
                 channels = session.query(ChannelModel).all()
                 await event.reply(ADDED, buttons=await InlineButtons.channels_panel(channels=channels))
     

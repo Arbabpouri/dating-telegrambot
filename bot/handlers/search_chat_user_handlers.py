@@ -499,7 +499,7 @@ async def acc_send_chat_request_to_user(event: CallbackQuery.Event) -> None:
                 await event.answer(YOU_BLOCKED)                
                 return
             
-            user_step = get_user_step(get_user.user_id)
+            user_step = await get_user_step(get_user.user_id)
 
             if user_step:
                 await event.answer(USER_IS_BUSY)
@@ -512,8 +512,8 @@ async def acc_send_chat_request_to_user(event: CallbackQuery.Event) -> None:
             if room and room.chat_started:
                 
 
-                set_step(event.sender_id, Parts.CHAT, chat_id=room.chat_id)
-                set_step(get_user.user_id, Parts.CHAT, chat_id=room.chat_id)
+                await set_step(event.sender_id, Parts.CHAT, chat_id=room.chat_id)
+                await set_step(get_user.user_id, Parts.CHAT, chat_id=room.chat_id)
 
                 await event.reply(you_accept_chat_request(get_user), buttons=TextButtons.chat_buttons(me.private_chat_status))
                 try:
@@ -612,7 +612,7 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
             except: 
                 pass
             
-            set_step(event.sender_id, Parts.GET_DIRECT_MESSAGE, anonymous_code=get_user.username)
+            await set_step(event.sender_id, Parts.GET_DIRECT_MESSAGE, anonymous_code=get_user.username)
             await event.reply(send_direct_message(get_user), buttons=TextButtons.CANCEL_USER)
 
     except Exception as e:
@@ -645,7 +645,7 @@ async def reply_direct_message_to_user(event: CallbackQuery.Event) -> None:
                 await event.answer(YOU_BLOCKED)
                 return
             
-            set_step(event.sender_id, Parts.GET_DIRECT_MESSAGE, anonymous_code=get_user.username)
+            await set_step(event.sender_id, Parts.GET_DIRECT_MESSAGE, anonymous_code=get_user.username)
             await event.reply(send_direct_message(get_user), buttons=TextButtons.CANCEL_USER)
 
     except Exception as e:
@@ -836,7 +836,7 @@ async def search_show_user(event: CallbackQuery.Event) -> None:
 
                         for check_user in result:
 
-                            if not get_user_step(check_user.user_id):
+                            if not await get_user_step(check_user.user_id):
                             
                                 users.append(check_user)
                             
@@ -876,7 +876,7 @@ async def search_show_user(event: CallbackQuery.Event) -> None:
                 return
             
             await event.edit(
-                show_users(user, users, ShowUserTypes.LAST_SEEN_RECENTLY), 
+                await show_users(user, users, ShowUserTypes.LAST_SEEN_RECENTLY), 
                 buttons=InlineButtons.show_user_searched(search_type, gender, page, is_end=True if end >= users_num else False)
             )
     
@@ -1233,7 +1233,7 @@ async def advanced_search_with_order(event: CallbackQuery.Event) -> None:
 
                         for check_user in result:
 
-                            if not get_user_step(check_user.user_id):
+                            if not await get_user_step(check_user.user_id):
                             
                                 users.append(check_user)
                             
@@ -1252,7 +1252,7 @@ async def advanced_search_with_order(event: CallbackQuery.Event) -> None:
                 return
             
             await event.reply(
-                show_users(user, users, ShowUserTypes.ADVANCED_SEARCH),
+                await show_users(user, users, ShowUserTypes.ADVANCED_SEARCH),
                 buttons=InlineButtons.advanced_search(page, is_end=True if users_num >= end else False)
             )
 
@@ -1294,8 +1294,8 @@ async def search_user_for_chat(event: CallbackQuery.Event) -> None:
                 another_person = room.user_two if room.user_one == event.sender_id else room.user_one
                 another_person_db = session.query(UserModel).filter_by(user_id=another_person).first()
 
-                set_step(event.sender_id, Parts.CHAT, chat_id=room.chat_id)
-                set_step(another_person, Parts.CHAT, chat_id=room.chat_id)
+                await set_step(event.sender_id, Parts.CHAT, chat_id=room.chat_id)
+                await set_step(another_person, Parts.CHAT, chat_id=room.chat_id)
 
                 await event.respond(chat_started(another_person_db), buttons=TextButtons.chat_buttons(user.private_chat_status))
                 try:
@@ -1381,8 +1381,8 @@ async def acc_end_chat(event: CallbackQuery.Event) -> None:
             another_user_db = session.query(UserModel).filter_by(user_id=another_user).first()
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
-            delete_step(event.sender_id)
-            delete_step(another_user)
+            await delete_step(event.sender_id)
+            await delete_step(another_user)
 
             await event.respond(end_chat(another_user_db, True))
             await event.respond(delete_chat_history(chat_id=chat_id), buttons=TextButtons.START_MENU)
@@ -1474,7 +1474,7 @@ async def search_user_with_username(event: Message) -> None:
                 except: pass
                 return
 
-            user_step = get_user_step(user.user_id)
+            user_step = await get_user_step(user.user_id)
             is_chating = True if user_step and user_step.step == Parts.CHAT else False
 
             if user.profile_address in (BOY_DEFAULT_PROFILE, GIRL_DEFAULT_PROFILE):
@@ -1524,7 +1524,7 @@ async def get_message_send_direct_to_user(event: Message) -> None:
             await event.reply(SEND_DIRECT_MESSAGE_RULES)
             return
 
-        user_step = get_user_step(event.sender_id)
+        user_step = await get_user_step(event.sender_id)
         username = user_step.anonymous_code
         
         with SessionLocal() as session:
@@ -1533,7 +1533,7 @@ async def get_message_send_direct_to_user(event: Message) -> None:
 
             if not get_user:
                 await event.reply(USER_NOT_FOUND, buttons=TextButtons.START_MENU)
-                delete_step(event.sender_id)
+                await delete_step(event.sender_id)
                 return
             
             check_block = session.query(BlockListModel).filter_by(blocker_user_id=get_user.user_id, blocked_user_id=event.sender_id).first()
@@ -1541,7 +1541,7 @@ async def get_message_send_direct_to_user(event: Message) -> None:
             if check_block:
 
                 await event.reply(YOU_BLOCKED, buttons=TextButtons.START_MENU)
-                delete_step(event.sender_id)
+                await delete_step(event.sender_id)
                 return
 
             me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
@@ -1556,7 +1556,7 @@ async def get_message_send_direct_to_user(event: Message) -> None:
                 print(e) 
             
             await event.reply(direct_message_sended(get_user), buttons=TextButtons.START_MENU)
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
 
     except Exception as e:
         print(e)
@@ -1571,7 +1571,7 @@ async def users_chat_manage(event: Message) -> None:
 
     try:
 
-        user_step = get_user_step(event.sender_id)
+        user_step = await get_user_step(event.sender_id)
         if not user_step:
             return
         
@@ -1579,7 +1579,7 @@ async def users_chat_manage(event: Message) -> None:
 
         if not get_room:
 
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
             await event.respond(START_MENU, buttons=TextButtons.START_MENU)
             return
         
@@ -1786,7 +1786,7 @@ async def send_reaction_in_user_chats(event: UpdateBotMessageReaction) -> None:
 
     try:
         
-        user_step = get_user_step(event.actor.user_id)
+        user_step = await get_user_step(event.actor.user_id)
 
         message = await chat_managment.get_message(chat_id=user_step.chat_id, message_id_in_sender_pv=event.msg_id)
 

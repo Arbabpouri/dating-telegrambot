@@ -41,7 +41,7 @@ async def send_to_users_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.SEND_TO_USERS)
+        await set_step(user_id=event.sender_id, step=Parts.SEND_TO_USERS)
         await event.edit(ENTER_MESSAGE, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -54,7 +54,7 @@ async def send_to_user_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.SEND_TO_USER)
+        await set_step(user_id=event.sender_id, step=Parts.SEND_TO_USER)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
     
     finally:
@@ -71,7 +71,7 @@ async def get_message_send_to_users(event: Message) -> None:
     
     try:
     
-        delete_step(user_id=event.sender_id)
+        await delete_step(user_id=event.sender_id)
         await client.send_message(event.sender_id, SENDING, buttons=InlineButtons.SEND_PANEL)
         
         success = 0
@@ -106,7 +106,7 @@ async def get_user_send_to_user(event: Message) -> None:
         with SessionLocal() as session:
             user = session.query(UserModel).filter_by(user_id=user).first()
             if user:
-                set_step(user_id=event.sender_id, step=Parts.GET_MESSAGE_SEND_TO_USER)
+                await set_step(user_id=event.sender_id, step=Parts.GET_MESSAGE_SEND_TO_USER)
                 await event.reply(ENTER_MESSAGE, buttons=InlineButtons.CANCEL_ADMIN)
             
             else:
@@ -122,13 +122,13 @@ async def get_message_send_to_user(event: Message) -> None:
     try:
     
         try:
-            user_step = get_user_step(event.sender_id)
+            user_step = await get_user_step(event.sender_id)
             await client.send_message(PeerUser(user_id=user_step.user_geted), message=event.message)
             await event.reply(message_sended(1))
         except:
             await event.reply(NOT_SEND)
         finally:
-            delete_step(user_id=event.sender_id)
+            await delete_step(user_id=event.sender_id)
 
     finally:
         raise StopPropagation  

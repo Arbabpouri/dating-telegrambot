@@ -55,7 +55,7 @@ async def add_admin_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.ADD_ADMIN)
+        await set_step(user_id=event.sender_id, step=Parts.ADD_ADMIN)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
     except Exception as e:
         print(e)
@@ -70,7 +70,7 @@ async def remove_admin_set_step(event: CallbackQuery.Event) -> None:
     
     try:
     
-        set_step(user_id=event.sender_id, step=Parts.DELETE_ADMIN)
+        await set_step(user_id=event.sender_id, step=Parts.DELETE_ADMIN)
         await event.edit(ENTER_USER_ID, buttons=InlineButtons.CANCEL_ADMIN)
         
     finally:
@@ -105,7 +105,7 @@ async def new_admin(event: Message) -> None:
 
             if user:
                 user.is_admin = True
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
                 await event.reply(ADDED, buttons=InlineButtons.ADMIN_SETTING)
                 session.commit()
                 return
@@ -130,7 +130,7 @@ async def delete_admin(event: Message) -> None:
 
             if user:
                 user.is_admin = False
-                delete_step(user_id=event.sender_id)
+                await delete_step(user_id=event.sender_id)
                 await event.reply(DELETED, buttons=InlineButtons.ADMIN_SETTING)
                 session.commit()
                 return

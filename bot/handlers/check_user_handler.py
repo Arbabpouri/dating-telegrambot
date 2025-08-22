@@ -70,7 +70,7 @@ async def get_gender(event: Message) -> None:
         
         await event.reply(gender_geted(is_boy=is_boy))
         await event.respond(GET_AGE, buttons=TextButtons.ages())
-        set_step(event.sender_id, Parts.GET_AGE)
+        await set_step(event.sender_id, Parts.GET_AGE)
             
     except Exception as e:
         print(e)
@@ -104,7 +104,7 @@ async def get_age(event: Message) -> None:
 
             await event.reply(AGE_GETED)
             await event.respond(GET_PROVINCE, buttons=TextButtons.provinces_or_citys_items(provinces))
-            set_step(event.sender_id, Parts.GET_PROVINCE)
+            await set_step(event.sender_id, Parts.GET_PROVINCE)
             
     except Exception as e:
         print(e)
@@ -137,7 +137,7 @@ async def get_province(event: Message) -> None:
         
             await event.reply(PROVINCE_GETED)
             await event.respond(GET_CITY, buttons=TextButtons.provinces_or_citys_items(province.citys))
-            set_step(event.sender_id, Parts.GET_CITY)
+            await set_step(event.sender_id, Parts.GET_CITY)
             
     except Exception as e:
         print(e)
@@ -174,7 +174,7 @@ async def get_city(event: Message) -> None:
             session.commit()
         
             await event.respond(GET_NAME, buttons=Button.clear(), parse_mode='html')
-            set_step(event.sender_id, Parts.GET_NAME)
+            await set_step(event.sender_id, Parts.GET_NAME)
             
     except Exception as e:
         print(e)
@@ -204,7 +204,7 @@ async def get_name(event: Message) -> None:
         
             await event.reply(SING_UP_SUCCSESS)
             await event.respond(WELCOME, buttons=TextButtons.START_MENU)
-            delete_step(event.sender_id)
+            await delete_step(event.sender_id)
             
     except Exception as e:
         print(e)
@@ -241,11 +241,11 @@ async def check_user_text(event: Message) -> None:
     
     elif message_to_user:
         
-        set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
+        await set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
         await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
         raise StopPropagation
     
     elif text.lower().startswith(Commands.START.lower()):
-        delete_step(event.sender_id)
+        await delete_step(event.sender_id)
         await event.respond(START_MENU, buttons=TextButtons.START_MENU)
         raise StopPropagation
