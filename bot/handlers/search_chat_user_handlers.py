@@ -462,7 +462,7 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
             await client.send_message(
                 entity=PeerUser(get_user.user_id),
                 message=you_have_chat_request(me),
-                buttons=InlineButtons.send_chat_request(me.username, time.time() + (ACC_CHAT_REQUSET_TIME_LIMIT * 60))
+                buttons=InlineButtons.send_chat_request(me.username, int(time.time()) + (ACC_CHAT_REQUSET_TIME_LIMIT * 60))
             )
 
     except Exception as e:
@@ -480,7 +480,7 @@ async def acc_send_chat_request_to_user(event: CallbackQuery.Event) -> None:
 
         username, expire_timestamp = str(event.data.decode()).replace(InlineButtonsData.ACC_CHAT_REQUEST.decode(), '').split('_')
 
-        if expire_timestamp.isnumeric() and time.time() > expire_timestamp:
+        if expire_timestamp.isnumeric() and time.time() > int(expire_timestamp):
             await event.answer(REQUEST_EXPIRED)
             return
 
