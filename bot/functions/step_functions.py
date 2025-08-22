@@ -1,32 +1,35 @@
+import asyncio
 import shortuuid
-import redis
-# from redis.lock import Lock
-from aioredlock import Aioredlock
-from redis_om import get_redis_connection, HashModel, Field, Migrator, NotFoundError, JsonModel
 from pydantic import BaseModel
 from typing import Optional
+from redis.asyncio import Redis as RedisAsync
+from redis_om import HashModel, Field, Migrator, NotFoundError, get_redis_connection
+from aioredlock import Aioredlock
+from telethon.tl.types import PeerUser
 from settings.config import REDIS_URL, REDIS_PORT, REDIS_PASSWOARD
 from settings.database import UserModel, Genders
+from settings.client import client
 
-
-redis_client = redis.Redis(
+redis_client = RedisAsync(
     host=REDIS_URL, 
     port=REDIS_PORT,
-    db=0, 
-    password=REDIS_PASSWOARD
+    db=0,
+    decode_responses=True,
+    password=REDIS_PASSWOARD if REDIS_PASSWOARD else None
 )
 
-redis_om_db = get_redis_connection(
-    host=REDIS_URL,
+redis_om_client = get_redis_connection(
+    host=REDIS_URL, 
     port=REDIS_PORT,
-    password=REDIS_PASSWOARD,
+    db=0,
     decode_responses=True,
+    password=REDIS_PASSWOARD if REDIS_PASSWOARD else None
 )
 
 locker = Aioredlock([{
     "host": REDIS_URL, 
     "port": REDIS_PORT,
-    "password": REDIS_PASSWOARD,
+    "password": REDIS_PASSWOARD if REDIS_PASSWOARD else None
 }])
 
 class ChatRedisModel(HashModel):
@@ -40,7 +43,8 @@ class ChatRedisModel(HashModel):
     chat_started: int = Field(index=True, default=0)  # 0 -> False | 1 -> True
 
     class Meta:
-        database = redis_om_db
+        database = redis_om_client
+        model_key_prefix = "chat"
 
 
 class ChatMessageRedisModel(HashModel):
@@ -51,15 +55,16 @@ class ChatMessageRedisModel(HashModel):
     message_in_geter_pv: int = Field(index=True)
 
     class Meta:
-        database = redis_client
+        database = redis_om_client
+        model_key_prefix = "message"
 
 
 class ChatManagment:
 
     def __init__(self):
-        Migrator().run()
-
+        
         self.__room_locker_key = f"lock:chat_model"
+        Migrator().run()
 
     async def create_or_join_chat(
             self, 
@@ -115,12 +120,17 @@ class ChatManagment:
 
                         room.user_two = user_id
                         room.chat_started = 1
-                        return room.save()
+                        await redis_client.persist(f":{ChatRedisModel.Meta.model_key_prefix}:{room.pk}")  #   remove expire if set
+                        room = room.save()                        
+                        return room
                     
                 except NotFoundError:
+                    pk = f"{shortuuid.uuid()}_{user_id}"
 
                     if search_peers:
                         room = ChatRedisModel(
+                            pk=pk,
+                            chat_id=shortuuid.uuid()[:8],
                             user_one=user_id,
                             user_one_gender=user_gender,
                             user_one_age=user.age,
@@ -129,14 +139,17 @@ class ChatManagment:
                         )
                     else:
                         room = ChatRedisModel(
+                            pk=pk,
+                            chat_id=shortuuid.uuid()[:8],
                             user_one=user_id,
                             user_one_gender=user_gender,
                             user_one_age=user.age,
                             peers_search=0,
                             room_for_gender=for_gender,
                         )
-                    
-                    return room.save()
+                    room = room.save()
+                    room.expire(10)  # expire after 2 minute if not joined
+                    return room
 
         except Exception as e:
             print("error: ", e.__repr__())
@@ -159,6 +172,7 @@ class ChatManagment:
         except NotFoundError:
 
             room = ChatRedisModel(
+                chat_id=shortuuid.uuid()[:8],
                 user_one=user_one.user_id,
                 user_one_gender=user_one.gender,
                 user_two=user_two.user_id,
@@ -295,6 +309,37 @@ class ChatManagment:
             return []
 
 
+async def start_expire_listener():
+
+    pubsub = redis_client.pubsub()
+    await pubsub.psubscribe("__keyevent@0__:expired")
+
+    try:
+        while True:
+            message = await pubsub.get_message(ignore_subscribe_messages=True, timeout=1.0)
+            if message:
+                expired_key = message["data"]
+                if isinstance(expired_key, bytes):
+                    expired_key = expired_key.decode()
+
+                try:
+                    user_id = expired_key.split("_")[-1]
+                    if user_id and user_id.isnumeric():
+
+                        await client.send_message(
+                            PeerUser(int(user_id)), 
+                            "<b>🥲 متاسفم ولی کسی رو پیدا نکردم باهاش حرف بزنی, میتونی دوباره امتحان کنی</b>"
+                        )
+
+                except Exception as e:
+                    print("Listener Error:", e)
+            await asyncio.sleep(0.01)
+    except asyncio.CancelledError:
+        print("Listener cancelled gracefully")
+
+client.loop.create_task(start_expire_listener())
+
+
 class Parts:
     ADD_ADMIN = 0
     DELETE_ADMIN = 1
@@ -341,7 +386,7 @@ class UserStep(BaseModel):
     chat_id: Optional[str] = None
 
 
-def set_step(
+async def set_step(
         user_id: int, 
         step: int, 
         user_geted: Optional[int] = None, 
@@ -363,15 +408,15 @@ def set_step(
     if not (chat_id is None):
         data['chat_id'] = chat_id
     
-    redis_client.hset(user_id, mapping=data)
+    await redis_client.hset(user_id, mapping=data)
 
 
-def delete_step(user_id: int) -> None:
-    redis_client.delete(user_id)
+async def delete_step(user_id: int) -> None:
+    await redis_client.delete(user_id)
 
 
-def get_user_step(user_id: int) -> UserStep | None:
-    if data := redis_client.hgetall(user_id):
-        data = {key.decode('utf-8'): value.decode('utf-8') for key, value in data.items()}
+async def get_user_step(user_id: int) -> UserStep | None:
+    if data := await redis_client.hgetall(user_id):
+        data = {key: value for key, value in data.items()}
         return UserStep(**data)
     return None
