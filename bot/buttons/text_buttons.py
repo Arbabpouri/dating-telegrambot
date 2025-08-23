@@ -1,6 +1,5 @@
 from telethon import Button
-from typing import Optional
-from models import ProvinceModel, CityModel
+from models import ProvinceModel
 from settings.config import AGE_MIN, AGE_MAX
 
 class TextButtonsString:
