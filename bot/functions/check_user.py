@@ -105,32 +105,32 @@ async def check_user(event: Message | CallbackQuery.Event, invited_by_user_id: i
             if not user.gender:
                 user = await event.get_sender()
                 await client.send_message(event.sender_id, get_gender(user.first_name), buttons=TextButtons.GENDERS)
-                set_step(event.sender_id, Parts.GET_GENDER)
+                await set_step(event.sender_id, Parts.GET_GENDER)
                 
                 raise StopPropagation
             
             elif not user.age:
                 await client.send_message(event.sender_id, GET_AGE, buttons=TextButtons.ages())
-                set_step(event.sender_id, Parts.GET_AGE)
+                await set_step(event.sender_id, Parts.GET_AGE)
                 
                 raise StopPropagation
             
             elif not user.province:
                 provinces = session.query(ProvinceModel).all()
                 await client.send_message(event.sender_id, GET_PROVINCE, buttons=TextButtons.provinces_or_citys_items(provinces))
-                set_step(event.sender_id, Parts.GET_PROVINCE)
+                await set_step(event.sender_id, Parts.GET_PROVINCE)
                 
                 raise StopPropagation
             
             elif not user.city:
                 await client.send_message(event.sender_id, GET_CITY, buttons=TextButtons.provinces_or_citys_items(user.province.citys))
-                set_step(event.sender_id, Parts.GET_CITY)
+                await set_step(event.sender_id, Parts.GET_CITY)
                 
                 raise StopPropagation
             
             elif not user.name:
                 await client.send_message(event.sender_id, GET_NAME, buttons=Button.clear())
-                set_step(event.sender_id, Parts.GET_NAME)
+                await set_step(event.sender_id, Parts.GET_NAME)
                 
                 raise StopPropagation
             
