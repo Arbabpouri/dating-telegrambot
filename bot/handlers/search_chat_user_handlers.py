@@ -192,10 +192,10 @@ async def like_user(event: CallbackQuery.Event) -> None:
                 session.add(check_like)
                 session.commit()
 
-                me = check_like
+                me = check_like.liker_user
 
-            await event.edit(show_user(get_user, me.liker_user), buttons=InlineButtons.show_user(get_user, me.liker_user))
-            await client.send_message(PeerUser(get_user.user_id), you_liked(get_user))
+            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            await client.send_message(PeerUser(get_user.user_id), you_liked(me))
 
     except Exception as e:
         print(e)
@@ -268,10 +268,10 @@ async def follow_user(event: CallbackQuery.Event) -> None:
                 session.add(check_follow)
                 session.commit()
 
-                me = check_follow
+                me = check_follow.follower_user
 
-            await event.edit(show_user(get_user, me.follower_user), buttons=InlineButtons.show_user(get_user, me.follower_user))
-            await client.send_message(PeerUser(get_user.user_id), you_followed(get_user))
+            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            await client.send_message(PeerUser(get_user.user_id), you_followed(me))
 
     except Exception as e:
         print(e)
