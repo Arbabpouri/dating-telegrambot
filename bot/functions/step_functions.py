@@ -148,7 +148,7 @@ class ChatManagment:
                             room_for_gender=for_gender,
                         )
                     room = room.save()
-                    room.expire(10)  # expire after 2 minute if not joined
+                    room.expire(120)  # expire after 2 minute if not joined
                     return room
 
         except Exception as e:
