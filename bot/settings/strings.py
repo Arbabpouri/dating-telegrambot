@@ -88,11 +88,20 @@ def my_account(user: UserModel) -> str:
 
 def referral_banner(referral_code: int, referral_info: ConfigsModel) -> str:
     return (
-        "⚠️ با دوستینو دوستی نو داشته باش\n\n"
+        "😴 حوصلت سر رفته؟\n"
+        "🤔 دلت یه هم‌صحبت می‌خواد؟\n\n"
 
-        f"🎁 به کاربرای جدید هم {referral_info.entry_prize:,} تومان هدیه خوش آمدگویی میده از دستش نده 🥳👇\n\n"
+        "💌 یه دوستی‌نو فقط با یه “سلام” شروع میشه!\n\n"
 
-        f"https://t.me/{BOT_USERNAME}/?start={referral_code}"
+        "📲 همین الان بیا توی <b>ربات چت و دوستیابی دوستینو</b>\n"
+        "🔥 ناشناس چت کن، دوست جدید پیدا کن، هم‌صحبت شو و لحظه‌هات رو شیرین کن!\n\n"
+
+        f"🎁 به کاربرای جدید هم {referral_info.entry_prize:,} سکه هدیه خوش آمدگویی میده از دستش نده 🥳👇\n\n"
+
+        "❤️ تو هم یکی از ما شو!\n"
+        "👇 همین الان وارد شو 👇\n"
+        f"👉 [https://t.me/{BOT_USERNAME}/?start={referral_code}]"
+
     )
 
 def referral_reply(user: UserModel, referral_info: ConfigsModel) -> str:
