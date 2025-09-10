@@ -100,13 +100,13 @@ def referral_banner(referral_code: int, referral_info: ConfigsModel) -> str:
 
         "❤️ تو هم یکی از ما شو!\n"
         "👇 همین الان وارد شو 👇\n"
-        f"👉 [https://t.me/{BOT_USERNAME}/?start={referral_code}]"
+        f"👉 https://t.me/{BOT_USERNAME}/?start={referral_code}"
 
     )
 
 def referral_reply(user: UserModel, referral_info: ConfigsModel) -> str:
     return (
-        f"⚠️ بنر بالا را برای دوستانتان ارسال کنید و به ازای هر شخصی که با لینک شما در ربات عضو شود {referral_info.referral_bonus:,} تومان اعتبار هدیه دریافت خواهید کرد.\n\n"
+        f"⚠️ بنر بالا را برای دوستانتان ارسال کنید و به ازای هر شخصی که با لینک شما در ربات عضو شود {referral_info.referral_bonus:,} سکه اعتبار هدیه دریافت خواهید کرد.\n\n"
 
         f"👥 تعداد زیرمجموعه شما: {len(user.user_referrals)}"
     )
@@ -131,7 +131,7 @@ def channel_deleted(channel: ChannelModel) -> str:
 
 def referral_bonus(invited_user_id: int, amount: int) -> str:
     return (
-        f"💰 کاربر عزیز شما زیر مجموعه جدید گرفتید به ایدی <code>{invited_user_id}</code> و مقدار {amount:,} به شما داده شد"
+        f"💰 کاربر عزیز شما زیر مجموعه جدید گرفتید به ایدی <code>{invited_user_id}</code> سکه و مقدار {amount:,} به شما داده شد"
     )
 
 def user_informations(user: UserModel) -> str:
