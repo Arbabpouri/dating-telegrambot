@@ -33,7 +33,7 @@ async def help(event: CallbackQuery.Event) -> None:
     try:
         with SessionLocal() as session:
             configs = session.query(ConfigsModel).first()
-            await event.reply(configs.help_text, buttons=await UrlButtons.support_channel(configs.support_channel_url))
+            await event.reply(configs.help_text, buttons=UrlButtons.CONTACT_US)
     
     except Exception as e:
         print(e)

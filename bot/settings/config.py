@@ -41,7 +41,8 @@ DEFAULT_ADMINS_USER_ID = {
     if admin_id.strip()
 }
 CREATOR_USER_ID = get_env_int("CREATOR_USER_ID")
-SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "Jarrare")
+SUPPORT_USERNAME = os.getenv("SUPPORT_USERNAME", "DoostinoSP")
+ADS_SUPPORTER = os.getenv("ADS_SUPPORTER", "Doostino_Ad")
 REFERRAL_IMAGE_ADDRESS = r"./images/settings/referral.png"
 BOY_DEFAULT_PROFILE = r"./images/settings/boy.png"
 GIRL_DEFAULT_PROFILE = r"./images/settings/girl.png"
