@@ -731,7 +731,7 @@ class InlineButtons:
         
         if not is_end:
             back_next_buttons.append(
-                Button.inline(text=InlineButtonString.BACK_PAGE, data=InlineButtonsData.search_by(search_type, gender_selected, page + 1)),
+                Button.inline(text=InlineButtonString.NEXT_PAGE, data=InlineButtonsData.search_by(search_type, gender_selected, page + 1)),
             )
         
         if back_next_buttons:
