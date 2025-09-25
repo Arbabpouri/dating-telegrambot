@@ -671,6 +671,7 @@ PRIVATE_CHAT_DEACTIVED = "⚠️ چت خصوصی غیرفعال شد ! ⚠️"
 CHAT_HISTORY_DELETED = "چت های شما از پیوی کاربر پاک شد"
 USER_IS_SILENT = "کاربر مورد نظرت داره از تنهاییش لذت میبره, فعلا نمیشه بهش درخواست بدی"
 REQUEST_EXPIRED = "این درخواست منقضی شده است"
+BALANCE_NOT_ENOUGHT = "💰 سکه کافی در حساب شما وجود ندارد"
 
 DELETE_CHAT_HISTIRY_ERROR = (
     "نمیتوانید از این دستور استفاده کنید\n\n"
