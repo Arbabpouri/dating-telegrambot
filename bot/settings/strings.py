@@ -229,54 +229,57 @@ async def show_users(user_self: UserModel, users: Iterable[UserModel], show_user
     gps_user_self = (user_self.gps_x, user_self.gps_y) if (user_self.gps_x and user_self.gps_y) else (user_self.city.gps_x, user_self.city.gps_y)
 
     for user in users:
+        try:
 
-        distance = 0
-        gps_user = (user.gps_x, user.gps_y) if (user.gps_x and user.gps_y) else (user.city.gps_x, user.city.gps_y)
-        distance = get_distance(gps_user_self, gps_user)
-        distance = round(distance, 2)
+            distance = 0
+            gps_user = (user.gps_x, user.gps_y) if (user.gps_x and user.gps_y) else (user.city.gps_x, user.city.gps_y)
+            distance = get_distance(gps_user_self, gps_user)
+            distance = round(distance, 2)
 
-        time_type = (datetime.now() - user.last_update)
-        time_text = None
-        time_str = None
+            time_type = (datetime.now() - user.last_update)
+            time_text = None
+            time_str = None
 
-        user_step = await get_user_step(user.user_id)
+            user_step = await get_user_step(user.user_id)
 
-        if user_step and user_step.step == Parts.CHAT:
-            time_str = "هم اکنون 👀 آنلایـــن <code>(💬 درحال چت...)</code>"
-        
-        elif time_type.seconds <= 10:
-            time_str = f"👀 هم اکنون آنلاین است"
-        else:
-
-            if time_type.days:
-                
-                time_text = f"{time_type.days} روز"
-
-            elif time_type.seconds >= 60:
-
-                minute = time_type.seconds // 60
-
-                if minute >= 60:
+            if user_step and user_step.step == Parts.CHAT:
+                time_str = "هم اکنون 👀 آنلایـــن <code>(💬 درحال چت...)</code>"
             
-                    time_text = f"{minute // 60} ساعت"
-                
-                else:
-            
-                    time_text = f"{minute} دقیقه"
-        
+            elif time_type.seconds <= 10:
+                time_str = f"👀 هم اکنون آنلاین است"
             else:
 
-                time_text = f"{time_type.seconds} ثانیه"
-            
-            time_str = f"⏱️ {time_text} پیش آنلاین بوده"
+                if time_type.days:
+                    
+                    time_text = f"{time_type.days} روز"
 
-        text += (
-            f"{'👨‍🦰' if user.gender == Genders.MALE else '👱‍♀️'} نام‌: <a href='{BOT_USERNAME}'><b>{user.name}</b></a> (سن: <b>{user.age})</b>\n"
-            f"استان: <b>{user.province.name} ({user.city.name})</b> (📍 <code>{distance} km</code>)\n"
-            f"<code><i>{time_str}</i></code>\n"
-            f"🆔 : {Commands.USER}_{user.username}\n"
-            "〰️〰️〰️〰️〰️〰️〰️〰️〰️〰️\n"
-        )
+                elif time_type.seconds >= 60:
+
+                    minute = time_type.seconds // 60
+
+                    if minute >= 60:
+                
+                        time_text = f"{minute // 60} ساعت"
+                    
+                    else:
+                
+                        time_text = f"{minute} دقیقه"
+            
+                else:
+
+                    time_text = f"{time_type.seconds} ثانیه"
+                
+                time_str = f"⏱️ {time_text} پیش آنلاین بوده"
+
+            text += (
+                f"{'👨‍🦰' if user.gender == Genders.MALE else '👱‍♀️'} نام‌: <a href='{BOT_USERNAME}'><b>{user.name}</b></a> (سن: <b>{user.age})</b>\n"
+                f"استان: <b>{user.province.name} ({user.city.name})</b> (📍 <code>{distance} km</code>)\n"
+                f"<code><i>{time_str}</i></code>\n"
+                f"🆔 : {Commands.USER}_{user.username}\n"
+                "〰️〰️〰️〰️〰️〰️〰️〰️〰️〰️\n"
+            )
+        except Exception as e:
+            continue
 
     return text
 
