@@ -67,6 +67,7 @@ from settings.strings import (
     DELETE_CHAT_HISTIRY_ERROR,
     CHAT_HISTORY_DELETED,
     REQUEST_EXPIRED,
+    BALANCE_NOT_ENOUGHT,
 )
 from settings.client import client
 from settings.database import (
@@ -427,6 +428,12 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
 
         with SessionLocal() as session:
 
+            me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+
+            if me.balance <= 0:
+                await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
+                return
+
             get_user = session.query(UserModel).filter_by(username=username).first()
 
             if not get_user:
@@ -442,7 +449,6 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
             if check_block:
 
                 await event.answer(YOU_BLOCKED)
-                me = check_block.blocked_user
 
                 try:
                     await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
@@ -450,8 +456,6 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
                     pass
                 
                 return
-
-            me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
             try:
                 await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
@@ -585,6 +589,12 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
 
         with SessionLocal() as session:
 
+            me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+
+            if me.balance <= 0:
+                await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
+                return
+
             get_user = session.query(UserModel).filter_by(username=username).first()
 
             if not get_user:
@@ -596,7 +606,6 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
             if check_block:
 
                 await event.answer(YOU_BLOCKED)
-                me = check_block.blocked_user
 
                 try:
                     await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
@@ -604,8 +613,6 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
                     pass
                 
                 return
-
-            me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
             try:
                 await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
@@ -1276,15 +1283,22 @@ async def search_user_for_chat(event: CallbackQuery.Event) -> None:
         gender = int(gender)
 
         with SessionLocal() as session:
+            
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
             if gender == Genders.MALE:
                 search_of = InlineButtonString.BOY_SEARCH
+                if user.balance <= 0:
+                    await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
+                    return
             elif gender == Genders.FEMALE:
                 search_of = InlineButtonString.GIRL_SEARCH
+                if user.balance <= 0:
+                    await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
+                    return
             else:
                 search_of = InlineButtonString.CHANCE_SEARCH
             
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
             room = await chat_managment.create_or_join_chat(user=user, for_gender=gender, search_peers=user.search_peers)
             
             await event.edit(searching_user(search_of), buttons=InlineButtons.CANCEL_SEARCHIN)
