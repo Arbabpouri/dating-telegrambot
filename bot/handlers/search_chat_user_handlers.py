@@ -433,6 +433,7 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
             if me.balance <= 0:
                 await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                 return
+            me.balance -= 1
 
             get_user = session.query(UserModel).filter_by(username=username).first()
 
@@ -594,6 +595,7 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
             if me.balance <= 0:
                 await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                 return
+            me.balance -= 1
 
             get_user = session.query(UserModel).filter_by(username=username).first()
 
@@ -1291,11 +1293,13 @@ async def search_user_for_chat(event: CallbackQuery.Event) -> None:
                 if user.balance <= 0:
                     await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                     return
+                user.balance -= 1
             elif gender == Genders.FEMALE:
                 search_of = InlineButtonString.GIRL_SEARCH
                 if user.balance <= 0:
                     await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                     return
+                user.balance -= 1
             else:
                 search_of = InlineButtonString.CHANCE_SEARCH
             
