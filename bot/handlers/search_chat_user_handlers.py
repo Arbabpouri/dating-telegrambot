@@ -796,7 +796,7 @@ async def search_show_user(event: CallbackQuery.Event) -> None:
             
             users_q = session.query(UserModel)
             user = users_q.filter_by(user_id=event.sender_id).first()
-            users_q = users_q.filter(UserModel.user_id != event.sender_id)
+            users_q = users_q.filter(UserModel.user_id != event.sender_id, UserModel.name != None)
 
             if gender == Genders.MALE:
 
@@ -1162,7 +1162,8 @@ async def advanced_search_with_order(event: CallbackQuery.Event) -> None:
         with SessionLocal() as session:
 
             users_query = session.query(UserModel)
-            users_query = users_query.filter(UserModel.user_id != event.sender_id)
+            users_query = users_query.filter(UserModel.user_id != event.sender_id, UserModel.name != None)
+            
 
             # filter genders
             if info.gender == GendersStrings.MALE:
