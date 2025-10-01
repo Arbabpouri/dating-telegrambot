@@ -14,6 +14,7 @@ from models import UserModel, Genders, ProvinceModel, CityModel
 from settings.strings import (
     START_MENU, 
     GET_AGE, 
+    PLEASE_SEND_AGE,
     AGE_GETED, 
     GET_PROVINCE,
     PROVINCE_NOT_FOUND,
@@ -84,13 +85,19 @@ async def get_gender(event: Message) -> None:
 async def get_age(event: Message) -> None:
     try:
         
-        age = int(event.message.message)
+        age = str(event.message.message)
+
+        if not age.isnumeric():
+            await event.reply(PLEASE_SEND_AGE, buttons=TextButtons.ages())
+            return
+        
+        age = int(age)
         
         if age < 13:
-            await event.reply(YOU_ARE_CHILD)
+            await event.reply(YOU_ARE_CHILD, buttons=TextButtons.ages())
             return
         elif age > 65:
-            await event.reply(YOU_ARE_OLD)
+            await event.reply(YOU_ARE_OLD, buttons=TextButtons.ages())
             return
         
         with SessionLocal() as session:
