@@ -473,11 +473,11 @@ async def filter_chat(event) -> bool:
 
 async def filter_acc_end_chat(event) -> bool:
 
-    user_step = await get_user_step(event.sender_id)
+    # user_step = await get_user_step(event.sender_id)
     return (
         event.is_private and
-        user_step and
-        user_step.step == Parts.CHAT and
+        # user_step and
+        # user_step.step == Parts.CHAT and
         str(event.data.decode()).startswith(InlineButtonsData.ACC_END_CHAT.decode())
     )
 

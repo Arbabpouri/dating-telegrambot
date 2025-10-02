@@ -1382,6 +1382,7 @@ async def acc_end_chat(event: CallbackQuery.Event) -> None:
 
         if not get_room:
             await event.delete()
+            return
 
         delete_room = await chat_managment.delete_user_room(chat_id=chat_id)
 
