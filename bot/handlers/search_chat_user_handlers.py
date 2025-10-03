@@ -195,7 +195,12 @@ async def like_user(event: CallbackQuery.Event) -> None:
 
                 me = check_like.liker_user
 
-            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me),
+            )
             await client.send_message(PeerUser(get_user.user_id), you_liked(me))
 
     except Exception as e:
@@ -231,7 +236,12 @@ async def dislike_user(event: CallbackQuery.Event) -> None:
             else:
                 me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
-            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me),
+            )
 
     except Exception as e:
         print(e)
@@ -271,7 +281,13 @@ async def follow_user(event: CallbackQuery.Event) -> None:
 
                 me = check_follow.follower_user
 
-            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me),
+            )
+
             await client.send_message(PeerUser(get_user.user_id), you_followed(me))
 
     except Exception as e:
@@ -307,7 +323,12 @@ async def unfollow_user(event: CallbackQuery.Event) -> None:
             else:
                 me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
-            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me),
+            )
 
     except Exception as e:
         print(e)
@@ -346,8 +367,13 @@ async def block_user(event: CallbackQuery.Event) -> None:
                 session.commit()
 
                 me = check_block
-
-            await event.edit(show_user(get_user, me.blocker_user), buttons=InlineButtons.show_user(get_user, me.blocker_user))
+            
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me.blocked_user, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me.blocked_user),
+            )
 
     except Exception as e:
         print(e)
@@ -382,7 +408,12 @@ async def unblock_user(event: CallbackQuery.Event) -> None:
             else:
                 me = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
-            await event.edit(show_user(get_user, me), buttons=InlineButtons.show_user(get_user, me))
+            user_step = await get_user_step(get_user.user_id)
+            is_chating = True if user_step and user_step.step == Parts.CHAT else False
+            await event.edit(
+                show_user(get_user, me, is_chating=is_chating), 
+                buttons=InlineButtons.show_user(get_user, me),
+            )
 
     except Exception as e:
         print(e)
