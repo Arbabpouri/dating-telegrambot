@@ -64,10 +64,14 @@ def silent_to(datetime: datetime) -> str:
     time = jdatetime.fromgregorian(datetime=datetime).strftime('%Y/%m/%d %H:%M:%S')
     return f"🔕 شما تا <code>{time}</code> بیصدا شدید"
 
-def bot_stats(users: int, channels: int) -> str:
+def bot_stats(users: int, boys: int, girls: int, users_today:int, channels: int) -> str:
     return (
-        f"🫂 | کاربران : {users}\n"
-        f"🔐 | کانال های قفل شده : {channels}\n"
+        f"<b>🫂 | کاربران : </b>{users}\n"
+        f"<b>🧔‍♂️ تعداد پسر ها</b> {boys}\n"
+        f"<b>👩 تعداد دختر ها</b> {girls}\n"
+        f"<b>👤 کاربران 24 ساعت گذشته</b> {users_today}\n"
+        "<b>----------------------------------</b>\n"
+        f"<b>🔐 | کانال های قفل شده : </b>{channels}\n"
     )
 
 def my_account(user: UserModel) -> str:
