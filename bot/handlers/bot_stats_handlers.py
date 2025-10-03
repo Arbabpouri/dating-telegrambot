@@ -112,7 +112,6 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                             (ChatHistory.start_chat_datetime >= datetime_limit)
                         ).correlate(UserModel)
                     )
-                    # ).filter(ChatHistory.start_chat_datetime >= datetime_limit)
 
             else:
                 users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == today.date())

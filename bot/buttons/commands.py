@@ -21,3 +21,27 @@ class Commands:
     DELETE_CHAT_HISTORY = "/del_history"
     DELETE_MESSAGE_IN_CHAT = "/del"
     STATS = "/stats"
+
+    BAN_IN_CHAT = [
+        START,
+        ADMIN,
+        HELP,
+        HELP_CHAT,
+        HELP_SEKE,
+        HELP_GPS,
+        HELP_PROFILE,
+        HELP_SEND_CHAT,
+        HELP_DIRECT,
+        HELP_ONW,
+        HELP_CHW,
+        HELP_CONTACTS,
+        HELP_DEL_MESSAGE,
+        HELP_DEL_ACCOUNT,
+        RULES,
+        INSTAGRAM_ANONYMOUS_LINK,
+        SILENT,
+        USER,
+        REFERRAL,
+        DELETE_CHAT_HISTORY,
+        STATS,
+    ]

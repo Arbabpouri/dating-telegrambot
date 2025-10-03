@@ -68,6 +68,7 @@ from settings.strings import (
     CHAT_HISTORY_DELETED,
     REQUEST_EXPIRED,
     BALANCE_NOT_ENOUGHT,
+    YOU_CANNOT_USE_COMMAND_IN_CHAT,
 )
 from settings.client import client
 from settings.database import (
@@ -1653,6 +1654,11 @@ async def users_chat_manage(event: Message) -> None:
 
                     if text.startswith(Commands.USER):
                         get_user_username = text.split('_')[-1]
+                        
+                        if get_user_username != another_user_db.username:
+                            await event.reply(YOU_CANNOT_USE_COMMAND_IN_CHAT)
+                            return
+
                         event.message.message = f"/{Commands.USER}_{get_user_username}"
 
                     else:
@@ -1702,6 +1708,10 @@ async def users_chat_manage(event: Message) -> None:
                             
                         
                         return
+                
+                elif text in Commands.BAN_IN_CHAT:
+                    await event.reply(YOU_CANNOT_USE_COMMAND_IN_CHAT)
+                    return
 
             try:
 
