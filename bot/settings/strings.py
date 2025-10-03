@@ -64,15 +64,33 @@ def silent_to(datetime: datetime) -> str:
     time = jdatetime.fromgregorian(datetime=datetime).strftime('%Y/%m/%d %H:%M:%S')
     return f"🔕 شما تا <code>{time}</code> بیصدا شدید"
 
-def bot_stats(users: int, boys: int, girls: int, users_today:int, channels: int) -> str:
+def bot_stats(
+    users: int,
+    boys: int,
+    girls: int,
+    users_today: int,
+    channels: int,
+    no_gender: int,
+    success_chats: int,
+    invited_users: int,
+    completed_profiles: int
+) -> str:
     return (
-        f"<b>🫂 | کاربران : </b>{users}\n"
-        f"<b>🧔‍♂️ تعداد پسر ها</b> {boys}\n"
-        f"<b>👩 تعداد دختر ها</b> {girls}\n"
-        f"<b>👤 کاربران 24 ساعت گذشته</b> {users_today}\n"
-        "<b>----------------------------------</b>\n"
-        f"<b>🔐 | کانال های قفل شده : </b>{channels}\n"
+        "📊 <b>آمار ربات</b>\n"
+        "<b>━━━━━━━━━━━━━━━━━━━</b>\n"
+        f"🫂 <b>کل کاربران:</b> {users}\n"
+        f"🧔‍♂️ <b>پسرها:</b> {boys}\n"
+        f"👩 <b>دخترها:</b> {girls}\n"
+        f"❓ <b>بدون انتخاب جنسیت:</b> {no_gender}\n"
+        "<b>━━━━━━━━━━━━━━━━━━━</b>\n"
+        f"👤 <b>کاربران ۲۴ ساعت اخیر:</b> {users_today}\n"
+        f"💬 <b>گفتگوهای ناشناس موفق:</b> {success_chats}\n"
+        f"🤝 <b>کاربران دعوت‌شده:</b> {invited_users}\n"
+        f"📇 <b>پروفایل کامل‌شده:</b> {completed_profiles}\n"
+        "<b>━━━━━━━━━━━━━━━━━━━</b>\n"
+        f"🔐 <b>کانال‌های قفل‌شده:</b> {channels}\n"
     )
+
 
 def my_account(user: UserModel) -> str:
     return (

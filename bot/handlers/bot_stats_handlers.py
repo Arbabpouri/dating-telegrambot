@@ -1,6 +1,6 @@
 # region imports
 from datetime import datetime
-from sqlalchemy import func
+from sqlalchemy import cast, Date
 from telethon.events import CallbackQuery, StopPropagation
 from buttons.inline_buttons import InlineButtonsData, InlineButtons
 from settings.strings import bot_stats
@@ -24,13 +24,21 @@ async def bot_status(event: CallbackQuery.Event) -> None:
             channels_num = session.query(ChannelModel).count()
             boys_num = session.query(UserModel).filter(UserModel.gender == Genders.MALE).count()
             girl_num = session.query(UserModel).filter(UserModel.gender == Genders.FEMALE).count()
-            users_today = session.query(UserModel).filter(func.date(UserModel.created_datetime) == today).count()
+            users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == today).count()
+            users_without_gender = session.query(UserModel).filter(UserModel.gender == None).count()
+            users_with_chats = session.query(UserModel).filter(UserModel.chats != []).count()
+            users_invited = session.query(UserModel).filter(UserModel.inviter_id != None).count()
+            users_profile_completed = session.query(UserModel).filter(UserModel.profile_complete == True).count()
             
             await event.edit(
                 bot_stats(
                     users=users_num,
                     boys=boys_num,
                     girls=girl_num,
+                    no_gender=users_without_gender,
+                    success_chats=users_with_chats,
+                    invited_users=users_invited,
+                    completed_profiles=users_profile_completed,
                     today=users_today,
                     channels=channels_num,
                 ), 
