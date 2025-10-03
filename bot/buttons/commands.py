@@ -19,4 +19,5 @@ class Commands:
     USER = '/user'
     REFERRAL = "/link"
     DELETE_CHAT_HISTORY = "/del_history"
-    DELETE_MESSAGE_IN_CHAT = "/del"    
+    DELETE_MESSAGE_IN_CHAT = "/del"
+    STATS = "/stats"
