@@ -994,7 +994,7 @@ async def change_location(event: Message) -> None:
             
             user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
 
-            if (city_name and provice_name) and (user.city.name not in city_name or user.province.name not in provice_name):
+            if (city_name and provice_name) and ((user.city.name not in city_name) and (user.province.name not in provice_name)):
                 await event.reply(BAD_GPS_CITY_NAME, buttons=TextButtons.GET_GPS)
                 return
 
