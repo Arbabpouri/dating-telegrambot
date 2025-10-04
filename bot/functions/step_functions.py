@@ -1,5 +1,6 @@
 import asyncio
 import shortuuid
+from sqlalchemy import or_
 from pydantic import BaseModel
 from typing import Optional
 from redis.asyncio import Redis as RedisAsync
@@ -107,7 +108,9 @@ class ChatManagment:
                     )
 
                     with SessionLocal() as session:
-                        last_chat = session.query(ChatHistory).filter(ChatHistory.user_one == user_id | ChatHistory.user_two == user_id).first()
+                        last_chat = session.query(ChatHistory).filter(
+                            or_(ChatHistory.user_one == user_id, ChatHistory.user_two == user_id)
+                        ).first()
                         
                         if last_chat:
                             contact_in_last_chat = last_chat.user_two if last_chat.user_one == user_id else last_chat.user_one
