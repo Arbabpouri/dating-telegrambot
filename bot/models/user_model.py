@@ -78,7 +78,7 @@ class UserModel(Base):
     __tablename__ = "users"
     
     user_id: Mapped[int] = mapped_column(BigInteger, unique=True)
-    username: Mapped[str] = mapped_column(nullable=False, default=shortuuid.uuid)
+    username: Mapped[str] = mapped_column(nullable=False, default=shortuuid.uuid, index=True)
 
 
     anonymous_code: Mapped[str] = mapped_column(default=shortuuid.uuid, nullable=False)
@@ -94,23 +94,23 @@ class UserModel(Base):
     )
     
     last_update: Mapped[datetime] = mapped_column(default=datetime.now)
-    created_datetime: Mapped[datetime] = mapped_column(default=datetime.now)
+    created_datetime: Mapped[datetime] = mapped_column(default=datetime.now, index=True)
 
     
     profile_address: Mapped[str] = mapped_column(nullable=True, default=None)
     name: Mapped[str] = mapped_column(nullable=True, default=None)
-    age: Mapped[int] = mapped_column(nullable=True, default=None)
-    gender: Mapped[int] = mapped_column(nullable=True, default=None)
+    age: Mapped[int] = mapped_column(nullable=True, default=None, index=True)
+    gender: Mapped[int] = mapped_column(nullable=True, default=None, index=True)
     profile_complete: Mapped[bool] = mapped_column(default=False)
     
     balance: Mapped[int] = mapped_column(default=DEFAULT_ENTRY_PRIZE)
     
     
-    silent_to: Mapped[datetime] = mapped_column(DateTime(), default=datetime.now)
+    silent_to: Mapped[datetime] = mapped_column(DateTime(), default=datetime.now, index=True)
     
     
-    is_admin: Mapped[bool] = mapped_column(default=False)
-    is_ban: Mapped[bool] = mapped_column(default=False)
+    is_admin: Mapped[bool] = mapped_column(default=False, index=True)
+    is_ban: Mapped[bool] = mapped_column(default=False, index=True)
     
 
     referral_active: Mapped[bool] = mapped_column(nullable=True, default=None)
@@ -164,20 +164,20 @@ class UserModel(Base):
         overlaps="user_one,user_two"
     )
     
-    private_chat_status: Mapped[bool] = mapped_column(default=True)
+    private_chat_status: Mapped[bool] = mapped_column(default=True, index=True)
     
 
-    province_id: Mapped[int] = mapped_column(ForeignKey("provinces.id"), nullable=True, default=None)
+    province_id: Mapped[int] = mapped_column(ForeignKey("provinces.id"), nullable=True, default=None, index=True)
     province: Mapped["ProvinceModel"] = relationship("ProvinceModel")
 
-    city_id: Mapped[int] = mapped_column(ForeignKey("citys.id"), nullable=True, default=None)
+    city_id: Mapped[int] = mapped_column(ForeignKey("citys.id"), nullable=True, default=None, index=True)
     city: Mapped["CityModel"] = relationship("CityModel")
     
-    gps_x: Mapped[float] = mapped_column(nullable=True, default=None)
-    gps_y: Mapped[float] = mapped_column(nullable=True, default=None)
+    gps_x: Mapped[float] = mapped_column(nullable=True, default=None, index=True)
+    gps_y: Mapped[float] = mapped_column(nullable=True, default=None, index=True)
 
     
-    search_peers: Mapped[bool] = mapped_column(default=False)
+    search_peers: Mapped[bool] = mapped_column(default=False, index=True)
 
     standby_requests_sent: Mapped[List["StandbyModeNotification"]] = relationship(
         "StandbyModeNotification", 
@@ -193,13 +193,13 @@ class UserModel(Base):
 
 class FollowModel(Base):
     __tablename__ = "follows"  # Fixed: removed space before table name
-    follower_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    follower_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     follower_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="followings",
         foreign_keys=[follower_user_id]
     )
-    followed_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    followed_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     followed_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="followers",
@@ -209,13 +209,13 @@ class FollowModel(Base):
 
 class BlockListModel(Base):
     __tablename__ = "block_list"
-    blocker_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    blocker_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     blocker_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="blocks",
         foreign_keys=[blocker_user_id]
     )
-    blocked_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    blocked_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     blocked_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="blockeds",
@@ -225,13 +225,13 @@ class BlockListModel(Base):
 
 class LikeModel(Base):
     __tablename__ = "likes"
-    liker_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    liker_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     liker_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="likes",
         foreign_keys=[liker_user_id]
     )
-    liked_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    liked_user_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     liked_user: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="likeds",
@@ -245,14 +245,14 @@ class StandbyModeNotification(Base):
 
     wait_type: Mapped[int]
 
-    waiter_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'))
+    waiter_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), index=True)
     waiter: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="standby_requests_sent",
         foreign_keys=[waiter_id]
     )
 
-    target_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False)
+    target_id: Mapped[int] = mapped_column(ForeignKey('users.user_id'), nullable=False, index=True)
     target: Mapped["UserModel"] = relationship(
         "UserModel", 
         back_populates="standby_requests_received",
