@@ -109,11 +109,11 @@ class ChatManagment:
 
                     with SessionLocal() as session:
                         last_chat = session.query(ChatHistory).filter(
-                            or_(ChatHistory.user_one == user_id, ChatHistory.user_two == user_id)
+                            or_(ChatHistory.user_one_id == user_id, ChatHistory.user_two_id == user_id)
                         ).first()
                         
                         if last_chat:
-                            contact_in_last_chat = last_chat.user_two if last_chat.user_one == user_id else last_chat.user_one
+                            contact_in_last_chat = last_chat.user_two_id if last_chat.user_one == user_id else last_chat.user_one_id
                             query = query & (ChatRedisModel.user_one != contact_in_last_chat)
 
                     if search_peers:
