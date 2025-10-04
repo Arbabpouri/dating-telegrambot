@@ -7,7 +7,7 @@ from redis_om import HashModel, Field, Migrator, NotFoundError, get_redis_connec
 from aioredlock import Aioredlock
 from telethon.tl.types import PeerUser
 from settings.config import REDIS_URL, REDIS_PORT, REDIS_PASSWOARD
-from settings.database import UserModel, Genders
+from settings.database import UserModel, Genders, SessionLocal, ChatHistory
 from settings.client import client
 
 redis_client = RedisAsync(
@@ -105,6 +105,13 @@ class ChatManagment:
                             (ChatRedisModel.room_for_gender == for_gender)
                         )
                     )
+
+                    with SessionLocal() as session:
+                        last_chat = session.query(ChatHistory).filter(ChatHistory.user_one == user_id | ChatHistory.user_two == user_id).first()
+                        
+                        if last_chat:
+                            contact_in_last_chat = last_chat.user_two if last_chat.user_one == user_id else last_chat.user_one
+                            query = query & (ChatRedisModel.user_one != contact_in_last_chat)
 
                     if search_peers:
                         query = query & (ChatRedisModel.user_one_age == user.age)
