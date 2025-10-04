@@ -27,6 +27,13 @@ async def filter_admin_move(event) -> bool:
         not await get_user_step(event.sender_id)
     )
 
+async def filter_show_bot_stats(event) -> bool:
+    return (
+        (event.is_private or event.is_group) and
+        await user_is_admin(user_id=event.sender_id) and 
+        not await get_user_step(event.sender_id)
+    )
+
 async def filter_add_admin(event) -> bool:
     user_step = await get_user_step(event.sender_id)
     return (

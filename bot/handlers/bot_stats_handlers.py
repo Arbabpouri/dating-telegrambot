@@ -5,7 +5,7 @@ from telethon.events import CallbackQuery, StopPropagation, NewMessage
 from buttons.inline_buttons import InlineButtonsData, InlineButtons
 from buttons.commands import Commands
 from settings.strings import bot_stats
-from functions.filters_functions import filter_admin_move
+from functions.filters_functions import filter_admin_move, filter_show_bot_stats
 from settings.client import client
 from settings.database import SessionLocal, UserModel, ChannelModel, Genders, ChatHistory
 
@@ -62,7 +62,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
 
 # region Message Handlers
 
-@client.on(event=NewMessage(pattern=fr"(?i)^({Commands.STATS})", incoming=True ,func=filter_admin_move))
+@client.on(event=NewMessage(pattern=fr"(?i)^({Commands.STATS})", incoming=True ,func=filter_show_bot_stats))
 async def bot_stats_command(event: CallbackQuery.Event) -> None:
     
     try:
