@@ -108,13 +108,16 @@ class ChatManagment:
                     )
 
                     with SessionLocal() as session:
-                        last_chat = session.query(ChatHistory).filter(
+                        last_chats = session.query(ChatHistory).filter(
                             or_(ChatHistory.user_one_id == user_id, ChatHistory.user_two_id == user_id)
-                        ).order_by(ChatHistory.end_chat_datetime.desc()).first()
+                        ).order_by(ChatHistory.end_chat_datetime.desc()).limit(5).all()
                         
-                        if last_chat:
-                            contact_in_last_chat = last_chat.user_two_id if last_chat.user_one == user_id else last_chat.user_one_id
-                            query = query & (ChatRedisModel.user_one != contact_in_last_chat)
+                        if last_chats:
+                            contacts_in_last_chat = [
+                                last_chat.user_two_id if last_chat.user_one_id == user_id else last_chat.user_one_id for last_chat in last_chats
+                            ]
+                            for block_id in contacts_in_last_chat:
+                                query = query & (ChatRedisModel.user_one != block_id)
 
                     if search_peers:
                         query = query & (ChatRedisModel.user_one_age == user.age)
