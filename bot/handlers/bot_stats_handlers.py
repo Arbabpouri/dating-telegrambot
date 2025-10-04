@@ -130,7 +130,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                     users_today=users_today.count(),
                     channels=channels_num.count(),
                 ), 
-                buttons=InlineButtons.ADMIN_PANEL
+                buttons=InlineButtons.ADMIN_PANEL if event.is_private else None
             )
     
     except Exception as e:
