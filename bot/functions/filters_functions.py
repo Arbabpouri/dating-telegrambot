@@ -321,39 +321,51 @@ async def filter_reply_anonymous_message(event) -> bool:
     )
 
 async def filter_like_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.LIKE.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_dislike_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.DISLIKE.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_follow_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.FOLLOW.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_unfollow_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.UNFOLLOW.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_block_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.BLOCK_USER.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_unblock_user(event) -> bool:
+    user_step = await get_user_step(event.sender_id)
     return (
+        event.is_private and
         str(event.data.decode()).startswith(InlineButtonsData.UNBLOCK_USER.decode()) and 
-        await filter_user_move(event)
+        (not user_step or user_step.step == Parts.CHAT)
     )
 
 async def filter_send_gift_to_user(event) -> bool:
