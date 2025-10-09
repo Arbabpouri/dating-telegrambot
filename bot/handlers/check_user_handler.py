@@ -51,8 +51,36 @@ async def check_user_inline(event: CallbackQuery.Event) -> None:
     
     if data.startswith(str(InlineButtonsData.JOINED_IN_CHANNEL.decode())):
         await event.respond(START_MENU, buttons=TextButtons.START_MENU)
+        raise StopPropagation       
+
+
+@client.on(event=NewMessage(pattern=fr"(?i)^{Commands.START} [a-zA-Z0-9]*", incoming=True, func=lambda event: event.is_private))
+async def anoneymous_chat_check(event: Message) -> None:
+    try:
+
+        try:
+            await check_user()
+        except Exception:
+            pass
+
+        text = str(event.message.message)
+        start_code = text.split(" ")[-1]
+        
+        with SessionLocal() as session:
+            message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
+        
+            if message_to_user and message_to_user.user_id != event.sender_id:
+                
+                await set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
+                await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
+                raise StopPropagation
+
+    except StopPropagation:
         raise StopPropagation
-            
+
+    except Exception as e:
+        print(e)
+
 
 # NewMessage handler, get user gender
 @client.on(event=NewMessage(pattern=rf"({TextButtonsString.IM_BOY})|({TextButtonsString.IM_GIRL})", incoming=True, func=filter_get_gender))
@@ -226,31 +254,17 @@ async def check_user_text(event: Message) -> None:
 
     invited_by = None
     text = str(event.message.message)
-    message_to_user = None
 
     if text.lower().startswith(f"{Commands.START.lower()} "):
         
         start_code = text.split(" ")[-1]
         
-        with SessionLocal() as session:
-            message_to_user = session.query(UserModel).filter_by(anonymous_code=start_code).first()
+        hashid = Hashids()
+        invited_by = int(hashid.decode(start_code)[0]) if start_code and int(hashid.decode(start_code)[0]) != event.sender_id else None
 
-            if message_to_user and message_to_user.user_id == event.sender_id:
-                message_to_user = None
+        if not await check_user(event, invited_by):
 
-            elif not message_to_user:
-                hashid = Hashids()
-                invited_by = int(hashid.decode(start_code)[0]) if start_code and int(hashid.decode(start_code)[0]) != event.sender_id else None
-
-    if not await check_user(event, invited_by):
-
-        raise StopPropagation
-    
-    elif message_to_user:
-        
-        await set_step(event.sender_id, step=Parts.ANONYMOUSE_CHAT, anonymous_code=message_to_user.anonymous_code)
-        await event.respond(send_anonymous_message(message_to_user.name), buttons=TextButtons.CANCEL_USER)
-        raise StopPropagation
+            raise StopPropagation
     
     elif text.lower().startswith(Commands.START.lower()):
         await delete_step(event.sender_id)
