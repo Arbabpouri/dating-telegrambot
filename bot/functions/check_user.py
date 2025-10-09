@@ -76,7 +76,11 @@ async def check_join(user_id: int, send_message: Optional[bool] = False, invited
             return False
 
 
-async def check_user(event: Message | CallbackQuery.Event, invited_by_user_id: int | None = None) -> bool:
+async def check_user(
+        event: Message | CallbackQuery.Event, 
+        invited_by_user_id: int | None = None, 
+        send_message_for_join: Optional[bool] = True
+    ) -> bool:
     
     try:
     
@@ -153,7 +157,7 @@ async def check_user(event: Message | CallbackQuery.Event, invited_by_user_id: i
                 
                 session.commit()
 
-            is_joined = await check_join(user_id=event.sender_id, send_message=True)
+            is_joined = await check_join(user_id=event.sender_id, send_message=send_message_for_join)
 
             if not is_joined:
                 return False
