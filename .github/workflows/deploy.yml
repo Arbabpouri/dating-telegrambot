@@ -194,7 +194,7 @@ jobs:
         uses: appleboy/telegram-action@master
         with:
           to: -2752285527
-          token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          token: ${{ secrets.BOT_TOKEN }}
           format: markdown
           message: |
             *🚀 Deployment done*
