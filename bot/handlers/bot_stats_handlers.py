@@ -29,12 +29,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
             users_without_gender = session.query(UserModel).filter(UserModel.gender == None).count()
             users_invited = session.query(UserModel).filter(UserModel.invited_by != None).count()
             users_profile_completed = session.query(UserModel).filter(UserModel.profile_complete == True).count()
-            users_with_chats = session.query(UserModel).filter(
-                exists().where(
-                    (ChatHistory.user_one_id == UserModel.id) | 
-                    (ChatHistory.user_two_id == UserModel.id)
-                ).correlate(UserModel)
-            ).count()
+            success_chats = session.query(ChatHistory).count()
             
             await event.edit(
                 bot_stats(
@@ -42,7 +37,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
                     boys=boys_num,
                     girls=girl_num,
                     no_gender=users_without_gender,
-                    success_chats=users_with_chats,
+                    success_chats=success_chats,
                     invited_users=users_invited,
                     completed_profiles=users_profile_completed,
                     users_today=users_today,
@@ -78,12 +73,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
             users_without_gender = session.query(UserModel).filter(UserModel.gender == None)
             users_invited = session.query(UserModel).filter(UserModel.invited_by != None)
             users_profile_completed = session.query(UserModel).filter(UserModel.profile_complete == True)
-            users_with_chats = session.query(UserModel).filter(
-                exists().where(
-                    (ChatHistory.user_one_id == UserModel.id) | 
-                    (ChatHistory.user_two_id == UserModel.id)
-                ).correlate(UserModel)
-            )
+            success_chats = session.query(ChatHistory)
 
             if len(commands) == 3:
 
@@ -105,13 +95,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                     users_invited = users_invited.filter(UserModel.created_datetime >= datetime_limit)
                     users_profile_completed = users_profile_completed.filter(UserModel.created_datetime >= datetime_limit)
                     users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == datetime_limit.date())
-                    users_with_chats = session.query(UserModel).filter(
-                        exists().where(
-                            ((ChatHistory.user_one_id == UserModel.id) | 
-                            (ChatHistory.user_two_id == UserModel.id)) &
-                            (ChatHistory.start_chat_datetime >= datetime_limit)
-                        ).correlate(UserModel)
-                    )
+                    success_chats = success_chats.filter(ChatHistory.start_chat_datetime >= datetime_limit)
 
             else:
                 users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == today.date())
@@ -124,7 +108,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                     boys=boys_num.count(),
                     girls=girl_num.count(),
                     no_gender=users_without_gender.count(),
-                    success_chats=users_with_chats.count(),
+                    success_chats=success_chats.count(),
                     invited_users=users_invited.count(),
                     completed_profiles=users_profile_completed.count(),
                     users_today=users_today.count(),
