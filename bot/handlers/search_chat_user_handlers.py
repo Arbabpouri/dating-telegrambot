@@ -739,7 +739,8 @@ async def select_report_item(event: CallbackQuery.Event) -> None:
             await event.edit(user_reported(get_user))
             await client.send_message(
                 entity=PeerChannel(REPORT_CHANNEL),
-                message=send_report_to_admin(get_user, me, InlineButtonString.reports_items(int(report_item)))
+                message=send_report_to_admin(get_user, me, InlineButtonString.reports_items(int(report_item))),
+                buttons=InlineButtons.user_reported(get_user.user_id)
             )
 
     except Exception as e:

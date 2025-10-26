@@ -157,7 +157,12 @@ class InlineButtonsData:
     ADVANCED_SEARCH_PAGES = b"ASP_"
     SEARCH_CHAT = b"S_CHAT_"
     ACC_END_CHAT = b"AE_CHAT_"
+    SHOW_USER_PROFILE = b"SHOW_USER_PROFILE_"
+    ACC_REPORT = b"ACC_REPORT_"
+    REJECT_REPORT = b"REJECT_REPORT"
 
+    acc_report = lambda user_id: f"{InlineButtonsData.ACC_REPORT.decode()}{user_id}".encode()
+    show_user_profile = lambda user_id: f"{InlineButtonsData.SHOW_USER_PROFILE.decode()}{user_id}".encode()
     acc_end_chat = lambda chat_id: f"{InlineButtonsData.ACC_END_CHAT.decode()}{chat_id}".encode()
     search_chat = lambda gender: f"{InlineButtonsData.SEARCH_CHAT.decode()}{gender}".encode()
     advanced_search_pages = lambda search_message_id, order_by, page: f"{InlineButtonsData.ADVANCED_SEARCH_PAGES.decode()}{search_message_id}_{order_by}_{page}".encode()
@@ -824,6 +829,18 @@ class InlineButtons:
                 Button.inline(text=InlineButtonString.CANCEL_END_CHAT, data=InlineButtonsData.CANCEL_END_CHAT),
                 Button.inline(text=InlineButtonString.ACC_END_CHAT, data=InlineButtonsData.acc_end_chat(chat_id)),
             ),
+        )
+
+    @staticmethod
+    def user_reported(user_id: int):
+        return (
+            (
+                Button.inline(text=InlineButtonString.SHOW_USER_INFO, data=InlineButtonsData.show_user_profile(user_id)),
+            ),
+            (
+                Button.inline(text=InlineButtonString.BAN_USER, data=InlineButtonsData.acc_report(user_id)),
+                Button.inline(text=InlineButtonString.REJECT, data=InlineButtonsData.REJECT_REPORT),
+            )
         )
 
 

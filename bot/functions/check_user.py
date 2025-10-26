@@ -103,6 +103,9 @@ async def check_user(
                 
                 await client.send_message(event.sender_id, first_message_to_user(configs.referral_bonus))
             
+            if user.is_ban:
+                return False
+            
             user.last_update = datetime.now()
             session.commit()
 

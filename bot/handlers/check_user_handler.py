@@ -267,6 +267,11 @@ async def check_user_text(event: Message) -> None:
             raise StopPropagation
     
     elif text.lower().startswith(Commands.START.lower()):
+        
+        if not await check_user(event, invited_by):
+
+            raise StopPropagation
+        
         await delete_step(event.sender_id)
         await event.respond(START_MENU, buttons=TextButtons.START_MENU)
         raise StopPropagation

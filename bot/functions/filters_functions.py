@@ -513,4 +513,26 @@ async def filter_reaction_in_chat(event) -> bool:
     except:
         return False
 
+async def filter_show_user_profile(event) -> bool:
+    return (
+        event.is_channel and
+        str(event.data.decode()).startswith(InlineButtonsData.SHOW_USER_PROFILE.decode()) and
+        await user_is_admin(event.sender_id)
+    )
+
+async def filter_acc_user_report(event) -> bool:
+    return (
+        event.is_channel and
+        str(event.data.decode()).startswith(InlineButtonsData.ACC_REPORT.decode()) and
+        await user_is_admin(event.sender_id)
+    )
+
+async def filter_reject_user_report(event) -> bool:
+    return (
+        event.is_channel and
+        str(event.data.decode()).startswith(InlineButtonsData.REJECT_REPORT.decode()) and
+        await user_is_admin(event.sender_id)
+    )
+
+
 # endregion
