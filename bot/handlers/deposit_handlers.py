@@ -60,6 +60,22 @@ async def send_invoice(event: CallbackQuery.Event) -> None:
         raise StopPropagation
 
 
+# NewMessage handler, back to start menu panel
+@client.on(event=NewMessage(pattern=fr"({TextButtonsString.DEPOSIT_PANEL})", func=filter_user_move))
+async def deposit(event: Message) -> None:
+    
+    try:
+        with SessionLocal() as session:
+            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
+            await event.reply(buy_balance(user.balance), buttons=InlineButtons.show_buy_coin_with_stars_plans())
+    
+    except Exception as e:
+        print(f"Error in deposit NewMessage handler: {e.__repr__()}")
+    
+    finally:
+        raise StopPropagation
+
+
 # That event is handled at the end, when customer payed.
 @client.on(Raw(types.UpdateNewMessage))
 async def payment_received_handler(event):
@@ -86,18 +102,3 @@ async def payment_received_handler(event):
 
     except Exception as e:
         print(f"error in payment_received_handler : {e}")
-    finally:
-        raise StopPropagation
-
-
-# NewMessage handler, back to start menu panel
-@client.on(event=NewMessage(pattern=fr"({TextButtonsString.DEPOSIT_PANEL})", func=filter_user_move))
-async def deposit(event: Message) -> None:
-    
-    try:
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            await event.reply(buy_balance(user.balance), buttons=InlineButtons.show_buy_coin_with_stars_plans())
-    
-    finally:
-        raise StopPropagation
