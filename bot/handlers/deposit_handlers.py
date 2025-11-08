@@ -78,7 +78,7 @@ async def payment_received_handler(event):
                     user = session.query(UserModel).filter_by(user_id=user_id).first()
 
                     if user:
-                        amount = COIN_PLANS[plan_id]
+                        amount = COIN_PLANS[plan_id][1]
                         user.balance += amount
                         session.commit()
 
