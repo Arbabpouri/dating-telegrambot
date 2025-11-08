@@ -45,19 +45,6 @@ async def contact_us(event: CallbackQuery.Event) -> None:
     
     
 # NewMessage handler, back to start menu panel
-@client.on(event=NewMessage(pattern=fr"({TextButtonsString.DEPOSIT_PANEL})", func=filter_user_move))
-async def deposit(event: CallbackQuery.Event) -> None:
-    
-    try:
-        with SessionLocal() as session:
-            user = session.query(UserModel).filter_by(user_id=event.sender_id).first()
-            await event.reply(buy_balance(user.balance), buttons=TextButtons.START_MENU)
-    
-    finally:
-        raise StopPropagation
-    
-    
-# NewMessage handler, back to start menu panel
 @client.on(event=NewMessage(pattern=fr"(?i)^({TextButtonsString.REFERRAL}|{Commands.REFERRAL})$", func=filter_user_move))
 async def referral(event: CallbackQuery.Event) -> None:
     

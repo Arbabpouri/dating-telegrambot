@@ -2,7 +2,7 @@ from datetime import datetime
 from telethon import Button
 from enum import IntEnum, unique
 from typing import Optional
-from settings.config import AGE_MIN, AGE_MAX
+from settings.config import AGE_MIN, AGE_MAX, COIN_PLANS
 from settings.database import SessionLocal, ChannelModel, UserModel, LikeModel, FollowModel, BlockListModel, Genders, ProvinceModel
 
 # region information
@@ -160,7 +160,9 @@ class InlineButtonsData:
     SHOW_USER_PROFILE = b"SHOW_USER_PROFILE_"
     ACC_REPORT = b"ACC_REPORT_"
     REJECT_REPORT = b"REJECT_REPORT"
+    BUY_COIN_WITH_STARTS = b"BUY_COIN_WITH_STARTS_"
 
+    buy_coin_with_starts = lambda plan_id: f"{InlineButtonsData.BUY_COIN_WITH_STARTS.decode()}{plan_id}".encode()
     acc_report = lambda user_id: f"{InlineButtonsData.ACC_REPORT.decode()}{user_id}".encode()
     show_user_profile = lambda user_id: f"{InlineButtonsData.SHOW_USER_PROFILE.decode()}{user_id}".encode()
     acc_end_chat = lambda chat_id: f"{InlineButtonsData.ACC_END_CHAT.decode()}{chat_id}".encode()
@@ -344,6 +346,10 @@ class InlineButtonString:
     @staticmethod
     def peers_search(is_active: bool) -> str:
         return f"👤 جست و جوی همسن : {'✅' if is_active else '❌'}"
+
+    @staticmethod
+    def buy_coin_with_stars(stars_num: int, coin_num: int) -> str:
+        return f"🌟 {stars_num} استارز - {coin_num} سکه"
 
 
 # All Inline Button
@@ -842,6 +848,18 @@ class InlineButtons:
                 Button.inline(text=InlineButtonString.REJECT, data=InlineButtonsData.REJECT_REPORT),
             )
         )
+
+    @staticmethod
+    def show_buy_coin_with_stars_plans():
+        return [
+            [
+                Button.inline(
+                    text=InlineButtonString.buy_coin_with_stars(COIN_PLANS[plan][0], COIN_PLANS[plan][1]), 
+                    data=InlineButtonsData.buy_coin_with_starts(plan)
+                )
+            ]
+            for plan in COIN_PLANS.keys()
+        ]
 
 
     ADMIN_PANEL = (
