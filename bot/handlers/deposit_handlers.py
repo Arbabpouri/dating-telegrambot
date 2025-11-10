@@ -81,24 +81,36 @@ async def deposit(event: Message) -> None:
 async def payment_received_handler(event):
 
     try:
+        print('payment_received_handler -> 0')
         if isinstance(event.message.action, types.MessageActionPaymentSentMe):
+            print('payment_received_handler -> 1')
 
             payment: types.MessageActionPaymentSentMe = event.message.action
             plan_id = payment.payload.decode('UTF-8')
+            print('payment_received_handler -> 2')
+
             
             # do something after payment was received
             if plan_id in COIN_PLANS.keys():
+                print('payment_received_handler -> 3')
+
                 user_id = event.message.peer_id.user_id
+                print('payment_received_handler -> 3-1')
+
 
                 with SessionLocal() as session:
                     user = session.query(UserModel).filter_by(user_id=user_id).first()
 
                     if user:
+                        print('payment_received_handler -> 4')
+
                         amount = COIN_PLANS[plan_id][1]
                         user.balance += amount
                         session.commit()
 
                         await client.send_message(user_id, successfully_payment(amount=amount), buttons=TextButtons.START_MENU)
+            
+            raise StopPropagation
 
     except Exception as e:
         print(f"error in payment_received_handler : {e}")
