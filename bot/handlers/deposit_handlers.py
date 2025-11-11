@@ -76,6 +76,30 @@ async def deposit(event: Message) -> None:
         raise StopPropagation
 
 
+@client.on(Raw(types.UpdateBotPrecheckoutQuery))
+async def payment_pre_checkout_handler(event: types.UpdateBotPrecheckoutQuery):
+    if event.payload.decode('UTF-8') in COIN_PLANS.keys():
+        # so we have to confirm payment
+        await client(
+            functions.messages.SetBotPrecheckoutResultsRequest(
+                query_id=event.query_id,
+                success=True,
+                error=None
+            )
+        )
+    else:
+        # for example, something went wrong (whatever reason). We can tell customer about that:
+        await client(
+            functions.messages.SetBotPrecheckoutResultsRequest(
+                query_id=event.query_id,
+                success=False,
+                error='Something went wrong'
+            )
+        )
+
+    raise StopPropagation
+
+
 # That event is handled at the end, when customer payed.
 @client.on(Raw(types.UpdateNewMessage))
 async def payment_received_handler(event):
