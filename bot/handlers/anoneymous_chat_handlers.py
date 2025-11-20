@@ -178,8 +178,7 @@ async def get_anonymous_message(event: Message) -> None:
 
             chat_id = shortuuid.uuid()[:8]
             saved = await client.send_message(PeerChannel(ANONYMOUS_MEDIAS_CHANNEL), message=event.message)
-            await client.send_message(PeerUser(user.user_id), message=YOU_HAVE_NEW_MESSAGE, buttons=InlineButtons.show_anonymouse_message(chat_id))
-
+            
             chat_info = AnonymousChatHistory(
                 chat_id=chat_id,
                 from_user_id=event.sender_id,
@@ -191,6 +190,7 @@ async def get_anonymous_message(event: Message) -> None:
             session.add(chat_info)
             session.commit()
 
+        await client.send_message(PeerUser(user.user_id), message=YOU_HAVE_NEW_MESSAGE, buttons=InlineButtons.show_anonymouse_message(chat_id))
         await event.reply(ANONYMOUSE_SENDED_MESSAGE, buttons=TextButtons.START_MENU)
 
     except UserBlockedError:
