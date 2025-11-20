@@ -59,7 +59,7 @@ async def anoneymous_chat_check(event: Message) -> None:
     try:
 
         try:
-            await check_user()
+            await check_user(event, send_message_for_join=False)
         except Exception:
             pass
 
