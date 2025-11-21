@@ -7,7 +7,7 @@ from buttons.commands import Commands
 from settings.strings import bot_stats
 from functions.filters_functions import filter_admin_move, filter_show_bot_stats
 from settings.client import client
-from settings.database import SessionLocal, UserModel, ChannelModel, Genders, ChatHistory
+from settings.database import SessionLocal, UserModel, ChannelModel, Genders, ChatHistory, AnonymousChatHistory
 
 # endregion
 
@@ -30,6 +30,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
             users_invited = session.query(UserModel).filter(UserModel.invited_by != None).count()
             users_profile_completed = session.query(UserModel).filter(UserModel.profile_complete == True).count()
             success_chats = session.query(ChatHistory).count()
+            anoneymous_chats = session.query(AnonymousChatHistory).count()
             
             await event.edit(
                 bot_stats(
@@ -38,6 +39,7 @@ async def bot_status(event: CallbackQuery.Event) -> None:
                     girls=girl_num,
                     no_gender=users_without_gender,
                     success_chats=success_chats,
+                    anoneymous_chats=anoneymous_chats,
                     invited_users=users_invited,
                     completed_profiles=users_profile_completed,
                     users_today=users_today,
@@ -74,6 +76,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
             users_invited = session.query(UserModel).filter(UserModel.invited_by != None)
             users_profile_completed = session.query(UserModel).filter(UserModel.profile_complete == True)
             success_chats = session.query(ChatHistory)
+            anoneymous_chats = session.query(AnonymousChatHistory)
 
             if len(commands) == 3:
 
@@ -96,6 +99,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                     users_profile_completed = users_profile_completed.filter(UserModel.created_datetime >= datetime_limit)
                     users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == datetime_limit.date())
                     success_chats = success_chats.filter(ChatHistory.start_chat_datetime >= datetime_limit)
+                    # anoneymous_chats = anoneymous_chats.filter()
 
             else:
                 users_today = session.query(UserModel).filter(cast(UserModel.created_datetime, Date) == today.date())
@@ -109,6 +113,7 @@ async def bot_stats_command(event: CallbackQuery.Event) -> None:
                     girls=girl_num.count(),
                     no_gender=users_without_gender.count(),
                     success_chats=success_chats.count(),
+                    anoneymous_chats=anoneymous_chats.count(),
                     invited_users=users_invited.count(),
                     completed_profiles=users_profile_completed.count(),
                     users_today=users_today.count(),

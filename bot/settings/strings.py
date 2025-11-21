@@ -72,6 +72,7 @@ def bot_stats(
     channels: int,
     no_gender: int,
     success_chats: int,
+    anoneymous_chats: int,
     invited_users: int,
     completed_profiles: int
 ) -> str:
@@ -85,6 +86,7 @@ def bot_stats(
         "<b>━━━━━━━━━━━━━━━━━━━</b>\n"
         f"👤 <b>کاربران ۲۴ ساعت اخیر:</b> {users_today}\n"
         f"💬 <b>گفتگوهای ناشناس موفق:</b> {success_chats}\n"
+        f"🔐💬<b>تعداد پیام های ناشناس:</b> {anoneymous_chats}\n"
         f"🤝 <b>کاربران دعوت‌شده:</b> {invited_users}\n"
         f"📇 <b>پروفایل کامل‌شده:</b> {completed_profiles}\n"
         "<b>━━━━━━━━━━━━━━━━━━━</b>\n"
