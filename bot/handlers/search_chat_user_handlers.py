@@ -498,6 +498,7 @@ async def send_chat_request_to_user(event: CallbackQuery.Event) -> None:
                 message=you_have_chat_request(me),
                 buttons=InlineButtons.send_chat_request(me.username, int(time.time()) + (ACC_CHAT_REQUSET_TIME_LIMIT * 60))
             )
+            session.commit()
 
     except Exception as e:
         print(e)
@@ -652,6 +653,7 @@ async def send_direct_message_to_user(event: CallbackQuery.Event) -> None:
             
             await set_step(event.sender_id, Parts.GET_DIRECT_MESSAGE, anonymous_code=get_user.username)
             await event.reply(send_direct_message(get_user), buttons=TextButtons.CANCEL_USER)
+            session.commit()
 
     except Exception as e:
         print(e)
