@@ -1324,15 +1324,16 @@ async def search_user_for_chat(event: CallbackQuery.Event) -> None:
                 if user.balance <= 0:
                     await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                     return
-                user.balance -= 1
+                user.balance -= 2
             elif gender == Genders.FEMALE:
                 search_of = InlineButtonString.GIRL_SEARCH
                 if user.balance <= 0:
                     await event.answer(BALANCE_NOT_ENOUGHT, alert=True)
                     return
-                user.balance -= 1
+                user.balance -= 2
             else:
                 search_of = InlineButtonString.CHANCE_SEARCH
+                user.balance -= 1
             
             room = await chat_managment.create_or_join_chat(user=user, for_gender=gender, search_peers=user.search_peers)
             
