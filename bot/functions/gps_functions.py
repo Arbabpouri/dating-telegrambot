@@ -1,16 +1,27 @@
 from geopy import distance
 from geopy.geocoders import Nominatim
+from geopy.extra.rate_limiter import RateLimiter
+from functools import lru_cache
 
 
-geolocator = Nominatim(user_agent="iran_location_app", timeout=10)
+# user_agent رو یکتا کن (اسم پروژه + یه عدد/ایمیل خودت)
+geolocator = Nominatim(user_agent="iran_location_app_arbabpouri_7391", timeout=10)
+geocode = RateLimiter(
+    geolocator.geocode,
+    min_delay_seconds=1.1,
+    max_retries=5,
+    error_wait_seconds=5,
+    swallow_exceptions=True,
+)
 
 
 # name to gps
+@lru_cache(maxsize=None)
 def get_coordinates(city_name) -> tuple:
     # return (x, y) or (0, 0)
     try:
         query = f"{city_name}, Iran"
-        location = geolocator.geocode(query, exactly_one=True, language="fa", country_codes="ir")
+        location = geocode(query, exactly_one=True, language="fa", country_codes="ir")
         if location:
             return location.longitude, location.latitude
         return (0, 0)
