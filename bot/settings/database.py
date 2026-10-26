@@ -55,7 +55,7 @@ def default_data() -> None:
             configs = ConfigsModel()
             session.add(configs)
 
-        with open(r"./settings/province_cities.json", "r") as file:
+        with open(r"./settings/province_cities.json", "r", encoding="utf-8") as file:
 
             iran_provinces_cities = json.loads(file.read())
 
